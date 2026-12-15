@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flowit · Luxosa</title>
+<meta name="claude:search" content="Il listino in video di una maison per cute e capelli: si scorrono piega, taglio, colore, ricci e trattamenti come su TikTok, si prenota la Prima Volta e si chiede un appuntamento. Dietro c'è il gestionale: agenda delle richieste da ricontattare, appuntamenti confermati, esperienze visibili e QR per vetrina e reception. Avorio, antracite e ottone, titoli serif eleganti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600;700&display=swap">
+<style>
+/* Un solo tema chiaro, come la Maison: avorio, antracite, ottone. Barre in alto e in basso scure. */
+:root{color-scheme:light;
+  --bg:#F9F6F1;--surface:#FFFFFF;--surface-2:#F1ECE3;--ink:#282520;--muted:#6F675C;--line:#E2DACD;
+  --deep:#1C1A17;--deep-2:#2A2621;--on-deep:#F4EFE6;--on-deep-m:#B8AE9F;
+  --brass:#B09872;--brass-ink:#7E6845;--sand:#DED7CB;--ok:#3E8A5E;--warn:#B7791F;--crit:#B4412F;
+  --f-serif:"Cormorant Garamond",Georgia,serif;--f-body:"Jost",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tab-h:64px;--top-h:56px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.serif{font-family:var(--f-serif);font-weight:600;font-variant-numeric:lining-nums}
+.muted{color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.row{display:flex;gap:8px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.pad{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:620px;margin:0 auto}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+
+/* barra in alto */
+.top{position:sticky;top:0;z-index:30;height:var(--top-h);display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--deep);color:var(--on-deep);border-bottom:1px solid #000}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:22px;width:auto}
+.brand small{display:block;font-size:.7rem;color:var(--on-deep-m);font-weight:500;letter-spacing:.06em;border-left:1px solid #4a443c;padding-left:12px;white-space:nowrap}
+@media (max-width:480px){.brand small{display:none}.sync span{display:none}.sync{padding:6px}}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;border-radius:999px;padding:4px 10px;border:1px solid #4a443c;color:var(--on-deep-m)}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--on-deep-m)}
+.sync.live{color:#8FD3A8}.sync.live i{background:#8FD3A8}
+.sync.local{color:#E9B866}.sync.local i{background:#E9B866}
+
+/* barra in basso */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--deep);border-top:1px solid #000;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar nav{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr) 8px repeat(2,1fr);height:var(--tab-h)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--on-deep-m);font-size:.72rem;font-weight:600;position:relative;letter-spacing:.02em}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a[aria-current="page"]{color:var(--on-deep)}
+.tabbar a[aria-current="page"]::before{content:"";position:absolute;top:0;left:26%;right:26%;height:2px;background:var(--brass)}
+.tabbar .sep{border-left:1px solid #3a352f;margin:14px 3px}
+.tabbar .staff{color:#9FB5A6}
+.badge{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--brass);color:var(--deep);font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 5px}
+
+/* feed video */
+.feed{height:calc(100dvh - var(--top-h) - var(--tab-h) - env(safe-area-inset-bottom,0px));overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;background:#000}
+.feed::-webkit-scrollbar{display:none}
+.reel{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;justify-content:center;background:#000;overflow:hidden}
+.reel video{height:100%;width:100%;max-width:min(100%,calc((100dvh - 120px) * .5625));object-fit:cover;display:block;background:#111}
+.reel .shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(0,0,0,.5) 40%,rgba(0,0,0,.86));pointer-events:none}
+.reel .info{position:absolute;left:0;right:0;bottom:0;padding:16px max(16px,env(safe-area-inset-left,0px)) 18px;display:flex;flex-direction:column;gap:8px;max-width:620px;margin:0 auto;color:#fff}
+.reel .cat{align-self:flex-start;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border-radius:999px;padding:4px 11px}
+.reel h3{font-family:var(--f-serif);font-weight:600;font-size:clamp(2rem,7.5vw,2.7rem);line-height:1;color:#fff;font-variant-numeric:lining-nums}
+.reel .d{font-size:.92rem;color:#EEE7DC;max-width:52ch}
+.reel .act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
+.reel .price{font-weight:600;font-size:1.05rem;color:#fff;margin-right:auto}
+.src{position:absolute;top:56px;right:12px;font-size:.68rem;font-weight:600;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 7px}
+.src.own{background:var(--brass);color:var(--deep)}
+.cats-top{position:absolute;top:10px;left:0;right:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.cats-top::-webkit-scrollbar{display:none}
+.tap{position:absolute;inset:0;background:transparent;border:0}
+.paused::after{content:"";position:absolute;left:50%;top:45%;width:0;height:0;border-left:34px solid rgba(255,255,255,.85);border-top:22px solid transparent;border-bottom:22px solid transparent;transform:translate(-40%,-50%);pointer-events:none}
+
+/* bottoni, chip */
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.92rem;letter-spacing:.02em;background:var(--ink);color:var(--bg);min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.brass{background:var(--brass);color:var(--deep)}
+.btn.ghost{background:transparent;border:1px solid color-mix(in oklab,var(--ink) 35%,transparent);color:var(--ink)}
+.btn.light{background:#F9F6F1;color:var(--deep)}
+.btn.onvid{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:500;white-space:nowrap;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cats-top .chip{background:rgba(0,0,0,.42);border-color:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(6px)}
+.cats-top .chip[aria-pressed="true"]{background:#F9F6F1;color:var(--deep)}
+
+/* esperienze */
+.hero{position:relative;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:#000 center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,26,23,.1),rgba(28,26,23,.86))}
+.hero > div{position:relative;padding:20px 16px;display:flex;flex-direction:column;gap:6px;width:100%;max-width:620px;margin:0 auto;color:#fff}
+.hero .eyebrow{color:var(--sand)}
+.hero h1{font-family:var(--f-serif);font-weight:600;font-size:clamp(2.3rem,9vw,3.2rem);color:#fff}
+.hero p{color:#EEE7DC;font-size:.94rem}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quick a,.quick button{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:.8rem;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:64px;text-decoration:none;color:var(--ink);text-align:center}
+.quick svg{width:20px;height:20px;color:var(--brass-ink)}
+.pv{background:var(--deep);color:var(--on-deep);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr)}
+.pv video{width:100%;height:100%;min-height:220px;object-fit:cover;display:block;background:#000}
+.pv .b{padding:16px;display:flex;flex-direction:column;gap:8px}
+.pv h2{font-family:var(--f-serif);font-weight:600;font-size:1.9rem;color:#fff}
+.pv .eyebrow{color:var(--brass)}
+.pv .p{font-family:var(--f-serif);font-size:2rem;font-weight:600;color:#fff;line-height:1}
+.pv .left{font-size:.8rem;font-weight:600;color:#9FD7B3}
+.status{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--muted)}
+.dot.new{background:var(--warn)}.dot.conf,.dot.done{background:var(--ok)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.search input{border:0;background:transparent;padding:12px 0;width:100%;outline:none;font-size:16px}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-top:14px;scroll-margin-top:70px}
+.cat-head h2{font-family:var(--f-serif);font-weight:600;font-size:1.75rem}
+.dish{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.thumb{width:76px;height:100px;border-radius:12px;overflow:hidden;background:var(--surface-2);position:relative;border:0;padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .pl{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.thumb .pl::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.thumb.no{display:grid;place-items:center;background:var(--surface-2)}
+.thumb.no img{width:44px;height:auto;opacity:.75}
+.dish .code{font-size:.68rem;font-weight:600;letter-spacing:.14em;color:var(--brass-ink)}
+.dish .n1{font-family:var(--f-serif);font-weight:600;font-size:1.35rem;line-height:1.1}
+.dish .n2{font-size:.86rem;color:var(--muted);margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:.7rem;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--surface-2);color:var(--muted)}
+.dish .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dish .price{font-weight:600;white-space:nowrap;font-size:.86rem;color:var(--muted)}
+.dish .price.on{color:var(--ink);font-size:1rem}
+.add{min-width:40px;height:40px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:600;padding:0 12px}
+.empty{text-align:center;padding:26px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.method{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:m}
+.method span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;font-size:.74rem;font-weight:500;text-align:center;counter-increment:m}
+.method span::before{content:"0" counter(m);display:block;font-family:var(--f-serif);font-size:1.2rem;font-weight:600;color:var(--brass-ink)}
+@media (max-width:420px){.method{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* prenota */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink);font-weight:400;font-size:16px;min-height:44px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 6px;font-size:.84rem;font-weight:500;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hint{font-size:.8rem;border-radius:10px;padding:8px 10px;background:color-mix(in oklab,var(--brass) 16%,var(--surface));color:var(--ink)}
+.hint.warn{background:color-mix(in oklab,var(--warn) 14%,var(--surface))}
+
+/* schede */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(20,18,15,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);border:1px solid var(--line);border-bottom:0;width:100%;max-width:620px;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheet-head h2{font-family:var(--f-serif);font-weight:600;font-size:1.8rem}
+.close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.2rem;line-height:1;flex:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 16px);z-index:60;background:var(--deep);color:var(--on-deep);padding:11px 16px;border-radius:12px;font-size:.9rem;font-weight:500;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+/* agenda */
+.k-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;padding-block:16px 10px}
+.k-head h2{font-family:var(--f-serif);font-weight:600;font-size:2.1rem}
+.kds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.lane{display:flex;flex-direction:column;gap:10px}
+.lane-h{display:flex;justify-content:space-between;font-weight:600;font-size:.88rem;padding:0 2px}
+.ticket{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ticket .th{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;font-weight:600;font-size:.9rem;border-bottom:1px dashed var(--line)}
+.ticket.new .th{background:color-mix(in oklab,var(--warn) 14%,var(--surface))}
+.ticket.conf .th{background:var(--surface-2)}
+.ticket.done .th{background:color-mix(in oklab,var(--ok) 14%,var(--surface))}
+.ticket.late .timer{color:var(--crit)}
+.ticket .tb{padding:9px 12px;display:flex;flex-direction:column;gap:3px;font-size:.92rem}
+.ticket .tb b{font-family:var(--f-serif);font-size:1.2rem;font-weight:600}
+.ticket .tf{display:flex;gap:6px;padding:4px 12px 12px;flex-wrap:wrap}
+.ticket .tf .btn{flex:1;padding:8px 10px;font-size:.84rem}
+.ticket .tf a.btn{flex:0 0 auto}
+
+/* gestionale */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .v{font-family:var(--f-serif);font-weight:600;font-size:2rem;line-height:1.1}
+.kpi .v.zero{color:var(--muted)}
+.kpi .l{font-size:.8rem;color:var(--muted);font-weight:500}
+.og{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.panel-h h3{font-size:1.05rem;font-weight:600}
+.top-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.top-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.9rem}
+.bar{grid-column:1/-1;height:7px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass);border-radius:4px}
+.rowi{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.9rem;padding:9px 0;border-top:1px solid var(--line)}
+.rowi:first-child{border-top:0}
+.rowi .t{font-weight:600;font-size:.82rem}
+.x{border:0;background:transparent;color:var(--muted);font-size:1.2rem;width:40px;height:40px;border-radius:50%}
+.x:hover{background:var(--surface-2)}
+.avail{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.avail label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.9rem}
+.avail label:last-child{border-bottom:0}
+.switch{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);position:relative;cursor:pointer}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#A59C8E;transition:left .15s}
+.switch:checked{background:var(--ok);border-color:var(--ok)}
+.switch:checked::after{left:20px;background:#fff}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;place-items:center;gap:8px;color:var(--ink)}
+.qr-box .lbl{font-family:var(--f-serif);font-size:1.3rem;font-weight:600;text-align:center}
+.qr-box .sub{font-size:.72rem;color:var(--muted);text-align:center;word-break:break-all}
+.qr-box img.lg{height:26px;width:auto}
+.danger{color:var(--crit)!important;border-color:var(--crit)!important}
+.pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--surface-2);white-space:nowrap}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.br{color:var(--brass-ink)}
+@media (max-width:900px){.kds{grid-template-columns:1fr}.og{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pv{grid-template-columns:1fr}.pv video{min-height:0;aspect-ratio:16/11}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top pad">
+  <div class="brand"><img src="media/img/logo-bianco.png" alt="Luxosa"><small>Messina Cavour</small></div>
+  <span class="sync" id="sync"><i></i><span>Connessione…</span></span>
+</header>
+<main id="view"></main>
+<div class="tabbar"><nav aria-label="Sezioni">
+  <a href="#guarda" data-v="guarda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg>Guarda</a>
+  <a href="#esperienze" data-v="esperienze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Esperienze</a>
+  <a href="#prenota" data-v="prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Prenota</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="#agenda" data-v="agenda" class="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Agenda<span class="badge" id="aBadge" hidden>0</span></a>
+  <a href="#gestionale" data-v="gestionale" class="staff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Gestionale</a>
+</nav></div>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ===================== La Maison ===================== */
+const SEDE={name:'Luxosa Messina Cavour',addr:'Corso Cavour 1, 98122 Messina',tel:'+39 090 240 3220',telHref:'+390902403220',wa:'390902403220',
+  url:'https://claude.ai/artifact/BX4mX5frNTQDp4FAx4vimv'};
+/* Orari dal sito: mar-ven 9:00-18:30, sab 9:00-19:00, chiuso domenica e lunedì (minuti dalla mezzanotte) */
+const HOURS={2:[540,1110],3:[540,1110],4:[540,1110],5:[540,1110],6:[540,1140]};
+/* src: 'own' = video di Luxosa (dal sito luxosa.it), 'px' = clip d'esempio gratuita (Pexels) */
+const VID={maison:['maison','own'],acc:['accoglienza','own'],piega:['piega','px'],onde:['onde','px'],taglio:['taglio','px'],colore:['colore','px'],
+  luce:['luce','px'],ricci:['ricci','px'],cher:['cheratina','px'],ben:['benessere','px'],cons:['consulenza','px']};
+const CATS=[{k:'pv',n:'Prima Volta'},{k:'exp',n:'Le esperienze'},{k:'perc',n:'I percorsi'}];
+/* Testi dal sito luxosa.it (pagine Esperienze e Percorsi, lette il 15/12/2026). Prezzi in sede, tranne la Prima Volta. */
+const ITEMS=[
+ {c:'pv',k:'pv',code:'Il primo passo',n:'Prima Volta',p:47,dur:'circa 1 ora',v:'acc',f:'pv',
+  d:'Consulenza di 15–20 minuti con la stilista, poi il finish: PiegaLux o RicciOsa. L’Accoglienza La ricontatta entro 24 ore lavorative per fissare giorno e orario.'},
+ {c:'e1',k:'exp',code:'EX·01',n:'PiegaLux',v:'piega',f:'cap',d:'Non una semplice piega. Un gesto che nutre, valorizza e restituisce luce al capello nel suo miglior momento.'},
+ {c:'e2',k:'exp',code:'EX·02',n:'Taglio Signature',v:'taglio',f:'cap',d:'Un taglio che nasce dall’osservazione e dalla visione. Non routine, ma progetto.'},
+ {c:'e3',k:'exp',code:'EX·03',n:'Nuances',v:'colore',f:'col',d:'Il colore nella sua espressione più raffinata: luce, profondità e naturalezza.'},
+ {c:'e4',k:'exp',code:'EX·04',n:'Luce Signature',v:'luce',f:'col',d:'Schiariture costruite con precisione (Airtouch, Babylight, Degradé e altre) per un risultato sofisticato e mai forzato.'},
+ {c:'e5',k:'exp',code:'EX·05',n:'RicciOsa',v:'ricci',f:'cap',d:'Il gesto dedicato al capello riccio, quando definizione, elasticità e rispetto diventano una priorità.'},
+ {c:'e6',k:'exp',code:'EX·06',n:'RicciOso',f:'cap',d:'Il taglio sartoriale per capelli ricci, eseguito a capello asciutto per la tenuta del riccio e il rispetto della forma.'},
+ {c:'e7',k:'exp',code:'EX·07',n:'Cheratina Nutrizione Pro',v:'cher',f:'cura',d:'Restituisce ordine, morbidezza e vitalità al capello, senza sacrificare il movimento naturale.'},
+ {c:'e8',k:'exp',code:'EX·08',n:'Area Benessere',v:'ben',f:'cura',d:'Trattamenti mirati per cute, fibra e riequilibrio del capello: le basi per la salute autentica dei capelli.'},
+ {c:'e9',k:'exp',code:'EX·09',n:'Consulenze Specialistiche',v:'cons',f:'cura',d:'Prima di ogni scelta, c’è una lettura. Colore e immagine, benessere di cute e capello, o entrambe insieme.'},
+ {c:'p1',k:'perc',code:'PC·01',n:'BenEssere',f:'cura',d:'Il percorso per l’equilibrio reale di cute e capello: analisi di cute e fibra, poi il piano più adatto, seduta dopo seduta.'},
+ {c:'p2',k:'perc',code:'PC·02',n:'ColorLux',f:'col',d:'Luce, armonia e identità del colore: tono naturale, incarnato e armocromia, per un colore in cui riconoscersi.'},
+ {c:'p3',k:'perc',code:'RL·01',n:'Rituale Luxosa',v:'onde',f:'col',d:'La presa in carico più completa: cute, fibra, forma e colore letti insieme. Le sedute le stabilisce la stilista dopo la lettura.'},
+];
+const BY=Object.fromEntries(ITEMS.map(m=>[m.c,m]));
+/* Il feed: l'ordine dei video come li vede chi apre il Flowit */
+const FEED=[{t:'maison'},{t:'it',c:'pv'},{t:'it',c:'e1'},{t:'it',c:'e4'},{t:'it',c:'e5'},{t:'it',c:'e2'},{t:'it',c:'p3'},{t:'it',c:'e3'},{t:'it',c:'e7'},{t:'it',c:'e8'},{t:'it',c:'e9'}];
+/* Da dove arriva chi apre il Flowit: i QR del gestionale portano questa sigla */
+const SOURCES={vetrina:'QR in vetrina',reception:'QR in reception',specchio:'QR allo specchio',biglietto:'Biglietto da visita',instagram:'Bio Instagram'};
+const FASCE={mat:'Mattina',pom:'Pomeriggio',ind:'Indifferente'};
+const DEFAULT_CFG={hidden:[],pvMax:6};
+
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1);};
+const isOpen=d=>!!HOURS[d.getDay()];
+const nextOpen=(from)=>{const d=new Date(from||today0());for(let i=0;i<8;i++){if(isOpen(d))return d;d.setDate(d.getDate()+1);}return d;};
+const weekStart=()=>{const d=today0();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();};
+
+/* ===================== Stato ===================== */
+const S={view:'guarda',fcat:'all',cat:'all',q:'',aq:'',qrS:'vetrina',src:'',resetArm:false,lane:'',
+  form:{c:'pv',first:'si',date:'',fascia:'ind',name:'',phone:'',via:'tel',note:''}};
+const D={bookings:[],cfg:structuredClone(DEFAULT_CFG),mode:'loading',canWrite:true};
+const MINE='flowit-luxosa-richieste';
+const mine=()=>{try{return JSON.parse(sessionStorage.getItem(MINE)||'[]');}catch(e){return [];}};
+const addMine=id=>{try{const a=mine();a.push(id);sessionStorage.setItem(MINE,JSON.stringify(a.slice(-5)));}catch(e){}};
+const $=s=>document.querySelector(s);
+const eur=n=>'€ '+(+n).toFixed(0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hidden=c=>D.cfg.hidden.includes(c);
+const hoursAgo=t=>Math.max(0,(Date.now()-t)/36e5);
+const agoTxt=t=>{const h=hoursAgo(t);return h<1?Math.max(1,Math.round(h*60))+' min fa':h<24?Math.floor(h)+' h fa':Math.floor(h/24)+' g fa';};
+const fmtDate=s=>{if(!s)return 'giorno da definire';return parseD(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});};
+const fmtShort=s=>s?parseD(s).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}):'';
+const vsrc=k=>'media/v/'+VID[k][0];
+const pvLeft=()=>{const n=D.bookings.filter(b=>b.c==='pv'&&b.t>=weekStart()).length;return Math.max(0,(+D.cfg.pvMax||0)-n);};
+/* 24 ore lavorative: si contano solo le ore di apertura */
+function deadline(t){let left=24*60;const d=new Date(t);d.setSeconds(0,0);
+  for(let i=0;i<30&&left>0;i++){const h=HOURS[d.getDay()];if(h){const m=d.getHours()*60+d.getMinutes();const s=Math.max(m,h[0]);
+      if(s<h[1]){const take=Math.min(left,h[1]-s);left-=take;if(left<=0){d.setHours(0,s+take,0,0);return d.getTime();}}}
+    d.setDate(d.getDate()+1);d.setHours(0,0,0,0);}
+  return d.getTime();}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800);}
+
+/* ===================== Dati condivisi ===================== */
+const Store={db:null,
+  async init(){
+    let db=null,user=null;
+    try{db=window.claude?await window.claude.use('db'):null;}catch(e){db=null;}
+    try{user=window.claude?await window.claude.use('user'):null;}catch(e){user=null;}
+    if(!db){D.mode='local';onData();return;}
+    this.db=db;
+    if(user&&user.can){try{if(await user.can('data.write')===false)D.canWrite=false;}catch(e){}}
+    let ok=false;const timer=setTimeout(()=>{if(!ok){D.mode='stale';onData();}},10000);
+    const good=s=>{if(!s.metadata.fromCache){ok=true;clearTimeout(timer);if(D.mode!=='readonly')D.mode='live';}};
+    const fail=e=>{clearTimeout(timer);D.mode=e&&e.code==='revoked'?'local':'stale';onData();};
+    db.collection('bookings').onSnapshot(s=>{good(s);D.bookings=s.docs.map(d=>({...d.data(),_id:d.id})).sort((a,b)=>b.t-a.t);onData();},fail);
+    db.doc('config/maison').onSnapshot(s=>{good(s);const v=s.exists?s.data():null;
+      D.cfg=v?{hidden:Array.isArray(v.hidden)?v.hidden:[],pvMax:Number.isFinite(+v.pvMax)?+v.pvMax:DEFAULT_CFG.pvMax}:structuredClone(DEFAULT_CFG);onData();},fail);
+  },
+  _q:Promise.resolve(),
+  _run(fn){this._q=this._q.then(fn).catch(e=>{
+    if(e&&e.code==='invalid_argument'){D.canWrite=false;D.mode='readonly';toast('Questo account può solo guardare.');}
+    else if(e&&e.code==='quota_exceeded')toast('Archivio pieno: svuoti i dati dal gestionale.');
+    else toast('Salvataggio non riuscito, riprovi.');onData();});return this._q;},
+  id:()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  add(o){o._id=this.id();if(this.db)return this._run(()=>this.db.collection('bookings').doc(o._id).set(strip(o)));D.bookings.unshift(o);onData();},
+  upd(id,patch){const o=D.bookings.find(x=>x._id===id);if(o)Object.assign(o,patch);onData();if(this.db)return this._run(()=>this.db.doc('bookings/'+id).update(patch));},
+  del(id){D.bookings=D.bookings.filter(x=>x._id!==id);onData();if(this.db)return this._run(()=>this.db.doc('bookings/'+id).delete());},
+  saveCfg(){onData();if(this.db){const c=structuredClone(D.cfg);return this._run(()=>this.db.doc('config/maison').set(c));}},
+  async reset(){const ids=D.bookings.map(x=>x._id);
+    if(!this.db){D.bookings=[];onData();return;}
+    for(const id of ids)await this._run(()=>this.db.doc('bookings/'+id).delete());}
+};
+const strip=o=>{const c={...o};delete c._id;return JSON.parse(JSON.stringify(c));};
+
+/* ===================== Router ===================== */
+const VIEWS=['guarda','esperienze','prenota','agenda','gestionale'];
+function route(){
+  const h=location.hash.slice(1);const m=h.match(/^da-([a-z]+)$/);
+  if(m&&SOURCES[m[1]]){S.src=m[1];S.view='guarda';}
+  else S.view=VIEWS.includes(h)?h:'guarda';
+  render();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+function render(){
+  document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  stopObs();
+  ({guarda:rFeed,esperienze:rList,prenota:rBook,agenda:rAgenda,gestionale:rOwner})[S.view]();
+  chrome();
+}
+function onData(){chrome();
+  if(S.view==='esperienze'){rPV();rItems();}
+  else if(S.view==='prenota')rMine();
+  else if(S.view==='agenda')rAgenda();
+  else if(S.view==='gestionale')fillOwner();
+}
+function chrome(){
+  const n=D.bookings.filter(b=>b.status==='new').length;const b=$('#aBadge');b.textContent=n;b.hidden=!n;
+  const map={loading:['','Connessione…'],live:['live','Live'],local:['local','Solo questo telefono'],stale:['local','Non aggiornato'],readonly:['local','Sola lettura']};
+  const [c,l]=map[D.mode]||map.loading;const sy=$('#sync');sy.className='sync '+c;sy.querySelector('span').textContent=l;
+  sy.title=D.mode==='live'?'Le richieste arrivano su tutti i dispositivi della Maison':D.mode==='local'?'Il database condiviso non è disponibile qui: i dati restano su questo telefono':'';
+}
+
+/* ===================== GUARDA: il listino in video ===================== */
+let obs=null;
+function stopObs(){if(obs){obs.disconnect();obs=null;}document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});}
+function feedItems(){
+  return FEED.filter(f=>{
+    if(f.t==='it'&&hidden(f.c))return false;
+    if(S.fcat==='all')return true;
+    if(S.fcat==='maison')return f.t==='maison'||f.c==='pv';
+    return f.t==='it'&&(BY[f.c].f===S.fcat);});
+}
+function reelHTML(f,i){
+  let v,cat,title,desc,price='',acts='';
+  if(f.t==='maison'){v='maison';cat='La Maison';title='Ama. Splendi. Osa.';desc='Maison di cura evoluta per cute e capelli. Corso Cavour 1, Messina.';
+    acts=`<button class="btn light" type="button" data-book="pv">Prenoti la Prima Volta</button><button class="btn onvid" type="button" data-go="esperienze">Le esperienze</button>`;}
+  else{const m=BY[f.c];v=m.v;cat=m.k==='pv'?'Il primo passo':m.k==='perc'?'Percorso · '+m.code:'Esperienza · '+m.code;title=m.n;desc=m.d;
+    if(m.p){const l=pvLeft();price=`${eur(m.p)} <span style="font-size:.82rem;font-weight:500;opacity:.85">· ${esc(m.dur)}</span>`;
+      acts=`<button class="btn brass" type="button" data-book="pv" ${l?'':'disabled'}>${l?'Prenoti la Prima Volta':'Posti finiti questa settimana'}</button>`;}
+    else{price='<span style="font-size:.86rem;font-weight:500">Prezzo in Maison, su misura</span>';
+      acts=`<button class="btn light" type="button" data-book="${m.c}">Richieda un appuntamento</button>`;}}
+  const own=VID[v][1]==='own';
+  return `<section class="reel" aria-label="${esc(title)}">
+    <video muted playsinline loop preload="${i<2?'auto':'none'}" poster="${vsrc(v)}.jpg" data-src="${vsrc(v)}.mp4"></video>
+    <button class="tap" type="button" aria-label="Pausa o riproduci"></button>
+    <span class="src ${own?'own':''}">${own?'Video di Luxosa':'Clip d’esempio'}</span>
+    <div class="shade"></div>
+    <div class="info"><span class="cat">${esc(cat)}</span><h3>${esc(title)}</h3>${desc?`<p class="d">${esc(desc)}</p>`:''}
+      <div class="act"><span class="price num">${price}</span>${acts}</div></div>
+  </section>`;
+}
+function rFeed(){
+  const fc=[['all','Tutto'],['maison','La Maison'],['cap','Piega e taglio'],['col','Colore'],['cura','Cura e cute']];
+  const items=feedItems();
+  $('#view').innerHTML=`<div style="position:relative"><div class="cats-top" role="toolbar" aria-label="Filtra i video">${fc.map(([k,n])=>`<button class="chip" type="button" data-fcat="${k}" aria-pressed="${S.fcat===k}">${n}</button>`).join('')}</div>
+    <div class="feed" id="feed">${items.map(reelHTML).join('')}</div></div>`;
+  const feed=$('#feed');
+  obs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');
+    if(e.isIntersecting&&e.intersectionRatio>.6){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});e.target.classList.remove('paused');
+      const nx=e.target.nextElementSibling;if(nx){const nv=nx.querySelector('video');if(nv&&!nv.src){nv.preload='auto';nv.src=nv.dataset.src;}}}
+    else v.pause();}),{root:feed,threshold:[0,.6]});
+  feed.querySelectorAll('.reel').forEach(r=>obs.observe(r));
+}
+
+/* ===================== ESPERIENZE: il listino ===================== */
+function rList(){
+  $('#view').innerHTML=`<section class="hero" style="background-image:url(media/img/messina-new.jpg)"><div>
+      <span class="eyebrow">Maison di cura evoluta per cute e capelli</span>
+      <h1>Le esperienze</h1><p>Non le sceglie come si sfoglia un menu: le scopre con noi, dentro il percorso che sta costruendo.</p></div></section>
+    <div class="col pad stack" style="padding-top:14px">
+      <div class="quick">
+        <button type="button" data-book="pv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Prenoti</button>
+        <a href="https://wa.me/${SEDE.wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+        <a href="tel:${SEDE.telHref}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Chiami</a>
+      </div>
+      <div id="pvBox"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Cerchi: piega, ricci, colore…" value="${esc(S.q)}" aria-label="Cerca nelle esperienze"></div>
+      <div class="chips" role="toolbar" aria-label="Sezioni"><button class="chip" type="button" data-cat="all" aria-pressed="${S.cat==='all'}">Tutto</button>${CATS.filter(c=>c.k!=='pv').map(c=>`<button class="chip" type="button" data-cat="${c.k}" aria-pressed="${S.cat===c.k}">${c.n}</button>`).join('')}</div>
+      <div id="items" class="stack"></div>
+      <div class="cat-head"><h2>Il Metodo</h2><span class="note">in cinque fasi</span></div>
+      <div class="method"><span>Ascolto</span><span>Osservazione</span><span>Progetto</span><span>Costruzione</span><span>Trasformazione</span></div>
+      <p class="note" style="text-align:center;padding-bottom:18px">Testi dal sito luxosa.it. I prezzi delle esperienze sono su richiesta in Maison:<br>ogni preventivo è personalizzato, perché ogni capello è diverso.</p>
+    </div>`;
+  $('#q').addEventListener('input',e=>{S.q=e.target.value;rItems();});
+  rPV();rItems();
+}
+function rPV(){
+  const box=$('#pvBox');if(!box)return;const m=BY.pv;const l=pvLeft();const key=hidden('pv')+'|'+l;if(box.dataset.k===key)return;box.dataset.k=key;
+  if(hidden('pv')){box.innerHTML='';return;}
+  box.innerHTML=`<article class="pv"><video muted playsinline loop autoplay preload="metadata" poster="${vsrc('acc')}.jpg" src="${vsrc('acc')}.mp4"></video>
+    <div class="b"><span class="eyebrow">Il primo passo</span><h2>Prima Volta</h2>
+      <span class="p num">${eur(m.p)} <span style="font-size:.95rem;color:var(--on-deep-m);font-family:var(--f-body);font-weight:500">· ${esc(m.dur)}</span></span>
+      <p style="font-size:.9rem;color:#DDD5C8">${esc(m.d)}</p>
+      <span class="left">${l?`Restano ${l} Prima Volta questa settimana`:'Posti finiti questa settimana: la mettiamo in lista'}</span>
+      <button class="btn brass" type="button" data-book="pv" style="align-self:flex-start;margin-top:auto">Prenoti la Prima Volta</button></div></article>`;
+}
+function rItems(){
+  const box=$('#items');if(!box)return;const q=S.q.trim().toLowerCase();
+  const vis=m=>m.k!=='pv'&&!hidden(m.c)&&(S.cat==='all'||m.k===S.cat)&&(!q||m.n.toLowerCase().includes(q)||m.d.toLowerCase().includes(q));
+  const groups=CATS.filter(c=>c.k!=='pv').map(c=>({c,items:ITEMS.filter(m=>m.k===c.k&&vis(m))})).filter(g=>g.items.length);
+  if(!groups.length){box.innerHTML='<div class="empty">Niente con questa ricerca. Provi «ricci» o «colore».</div>';return;}
+  box.innerHTML=groups.map(({c,items})=>`<div class="cat-head" id="cat-${c.k}"><h2>${c.n}</h2><span class="note">${items.length}</span></div>${items.map(itemHTML).join('')}`).join('');
+}
+function itemHTML(m){
+  const th=m.v?`<button class="thumb" type="button" data-play="${m.v}" aria-label="Guardi il video di ${esc(m.n)}"><img src="${vsrc(m.v)}.jpg" alt="" loading="lazy"><span class="pl"></span></button>`:`<div class="thumb no" aria-hidden="true"><img src="media/img/monogramma.png" alt=""></div>`;
+  return `<article class="dish">${th}
+    <div><div class="code">${esc(m.code)}</div><div class="n1">${esc(m.n)}</div><div class="n2">${esc(m.d)}</div></div>
+    <div class="right"><span class="price">in Maison</span><button class="add" type="button" data-book="${m.c}" aria-label="Richieda ${esc(m.n)}">Richiedi</button></div></article>`;
+}
+function videoSheet(v){
+  sheet(`${head(VID[v][1]==='own'?'Video di Luxosa':'Clip d’esempio','In video')}
+    <video src="${vsrc(v)}.mp4" poster="${vsrc(v)}.jpg" autoplay muted loop playsinline controls style="width:100%;max-height:70dvh;border-radius:16px;background:#000;object-fit:contain"></video>`);
+}
+
+/* ===================== PRENOTA ===================== */
+function rBook(){
+  const F=S.form;if(!F.date)F.date=ymd(nextOpen(today0()));
+  $('#view').innerHTML=`<section class="hero" style="background-image:url(media/img/reception.jpg);background-position:center 35%;min-height:220px"><div>
+    <span class="eyebrow">L’Accoglienza</span><h1>Prenoti</h1><p>Ci dica cosa desidera e quando preferisce. L’Accoglienza La ricontatta entro 24 ore lavorative per fissare l’orario.</p></div></section>
+    <div class="col pad stack" style="padding-top:14px;padding-bottom:20px">
+      <div id="myReq" class="stack" style="gap:8px"></div>
+      <form id="bf" class="card" novalidate>
+        <label class="f">Cosa desidera<select id="fc">${CATS.map(c=>`<optgroup label="${c.n}">${ITEMS.filter(m=>m.k===c.k&&!hidden(m.c)).map(m=>`<option value="${m.c}" ${F.c===m.c?'selected':''}>${esc(m.n)}${m.p?' · '+eur(m.p):''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+        <div id="fHint"></div>
+        <div class="stack" style="gap:5px"><span class="note" style="font-weight:600">È la prima volta da Luxosa?</span>
+          <div class="seg two" role="group" aria-label="Prima volta"><button type="button" data-first="si" aria-pressed="${F.first==='si'}">Sì, è la prima</button><button type="button" data-first="no" aria-pressed="${F.first==='no'}">Sono già cliente</button></div></div>
+        <label class="f">Giorno preferito<input id="fd" type="date" value="${esc(F.date)}" min="${ymd(today0())}"></label>
+        <div id="dHint"></div>
+        <div class="stack" style="gap:5px"><span class="note" style="font-weight:600">Fascia</span>
+          <div class="seg" role="group" aria-label="Fascia oraria">${Object.entries(FASCE).map(([k,n])=>`<button type="button" data-fascia="${k}" aria-pressed="${F.fascia===k}">${n}</button>`).join('')}</div></div>
+        <div class="grid2"><label class="f">Nome<input id="fn" autocomplete="name" value="${esc(F.name)}" placeholder="Nome e cognome"></label>
+          <label class="f">Telefono<input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(F.phone)}" placeholder="Per ricontattarLa"></label></div>
+        <div class="stack" style="gap:5px"><span class="note" style="font-weight:600">Come preferisce essere ricontattata</span>
+          <div class="seg two" role="group" aria-label="Canale"><button type="button" data-via="tel" aria-pressed="${F.via==='tel'}">Telefonata</button><button type="button" data-via="wa" aria-pressed="${F.via==='wa'}">WhatsApp</button></div></div>
+        <label class="f">Note per la stilista<textarea id="fno" rows="2" placeholder="Es. capelli ricci, colore fatto a settembre">${esc(F.note)}</textarea></label>
+        <button class="btn" type="submit" ${D.canWrite?'':'disabled'}>Invii la richiesta</button>
+        <p class="note">La richiesta arriva nell’agenda della Maison. Il pagamento online della Prima Volta si collega al Flowit in fase di attivazione.</p>
+      </form>
+      <p class="note" style="text-align:center">${esc(SEDE.addr)} · <a href="tel:${SEDE.telHref}" style="color:inherit">${esc(SEDE.tel)}</a><br>mar–ven 9:00–18:30 · sab 9:00–19:00 · chiuso domenica e lunedì</p>
+    </div>`;
+  const sync=()=>{F.c=$('#fc').value;F.date=$('#fd').value;F.name=$('#fn').value;F.phone=$('#fp').value;F.note=$('#fno').value;hints();};
+  ['#fc','#fd','#fn','#fp','#fno'].forEach(s=>$(s).addEventListener('input',sync));$('#fc').addEventListener('change',sync);
+  $('#bf').addEventListener('submit',e=>{e.preventDefault();sync();sendReq();});
+  hints();rMine();
+}
+function hints(){
+  const F=S.form;const h=$('#fHint'),dh=$('#dHint');if(!h)return;
+  h.innerHTML=F.c==='pv'?`<p class="hint">Prima Volta: consulenza 15–20 min + PiegaLux o RicciOsa, circa 1 ora, € 47. ${pvLeft()?`Restano ${pvLeft()} posti questa settimana.`:'Posti finiti questa settimana: La mettiamo in lista.'}</p>`
+    :(F.first==='si'?`<p class="hint">Se è la prima volta, Le consigliamo di partire dalla <button type="button" data-pick="pv" style="border:0;background:none;padding:0;font-weight:600;text-decoration:underline;color:inherit">Prima Volta</button>: la stilista legge il capello e Le indica la direzione.</p>`:'');
+  const d=F.date?parseD(F.date):null;
+  dh.innerHTML=d&&!isOpen(d)?`<p class="hint warn">${d.getDay()===0?'La domenica':'Il lunedì'} la Maison è chiusa: Le proponiamo il primo giorno utile.</p>`:'';
+}
+function sendReq(){
+  const F=S.form;
+  if(!F.name.trim()){toast('Ci lasci il Suo nome.');$('#fn').focus();return;}
+  if(F.phone.replace(/\D/g,'').length<6){toast('Ci serve un telefono per ricontattarLa.');$('#fp').focus();return;}
+  let date=F.date;if(date&&!isOpen(parseD(date)))date=ymd(nextOpen(parseD(date)));
+  const m=BY[F.c];
+  const o={c:F.c,label:m.n,price:m.p||0,first:F.first==='si',date,fascia:F.fascia,name:F.name.trim(),phone:F.phone.trim(),via:F.via,note:F.note.trim(),
+    src:S.src||'diretto',status:'new',t:Date.now(),wait:F.c==='pv'&&!pvLeft()};
+  Store.add(o);addMine(o._id);
+  F.note='';toast(F.c==='pv'?'Prima Volta richiesta. L’Accoglienza La ricontatta entro 24 ore lavorative.':'Richiesta inviata alla Maison.');
+  rBook();
+}
+function rMine(){
+  const box=$('#myReq');if(!box)return;const my=mine();
+  const lab=b=>b.status==='new'?'Ricevuta: L’Accoglienza La ricontatta':b.status==='conf'?`Confermata: ${fmtDate(b.date)} alle ${b.time}`:'Grazie della visita';
+  box.innerHTML=D.bookings.filter(b=>my.includes(b._id)).slice(0,3).map(b=>`<div class="status"><span class="dot ${b.status}"></span><div><b>${esc(b.label)}</b> · ${esc(lab(b))}<div class="note">Aggiornato in tempo reale dalla Maison</div></div></div>`).join('');
+}
+function openBook(c){S.form.c=BY[c]?c:'pv';if(c==='pv')S.form.first='si';if(location.hash==='#prenota')rBook();else location.hash='prenota';}
+
+/* ===================== AGENDA (staff) ===================== */
+function rAgenda(){
+  if(S.view!=='agenda')return;
+  if($('#sheetRoot').firstChild&&document.activeElement&&$('#sheetRoot').contains(document.activeElement))return;
+  const lanes=[['new','Da ricontattare'],['conf','Appuntamenti fissati'],['done','Arrivate in Maison']];
+  const tdy=ymd(today0());
+  const list=st=>{let l=D.bookings.filter(b=>b.status===st);
+    if(st==='new')l.sort((a,b)=>deadline(a.t)-deadline(b.t));
+    else if(st==='conf')l.sort((a,b)=>String(a.date+a.time).localeCompare(String(b.date+b.time)));
+    else l=l.filter(b=>(b.t_done||0)>=today0().getTime());return l;};
+  $('#view').innerHTML=`<div class="wrap pad" style="padding-bottom:24px"><div class="k-head"><div><span class="eyebrow">Accoglienza</span><h2>Agenda richieste</h2></div>
+    <span class="note">Ordinate per scadenza delle 24 ore lavorative. Si aggiorna da sola.</span></div>
+    <div class="kds">${lanes.map(([st,l])=>{const ts=list(st);
+      return `<section class="lane"><div class="lane-h"><span>${l}</span><span class="muted">${ts.length}</span></div>${ts.length?ts.map(b=>ticket(b,tdy)).join(''):`<div class="empty">${st==='new'?'Nessuna richiesta. Prenoti dalla scheda Prenota su un altro telefono e la vede arrivare qui.':st==='done'?'Nessun arrivo registrato oggi.':'Niente qui'}</div>`}</section>`;}).join('')}</div></div>`;
+}
+function ticket(b,tdy){
+  const dl=deadline(b.t);const late=b.status==='new'&&Date.now()>dl;const dd=new Date(dl);
+  const hm=dd.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  const right=b.status==='new'?(late?'oltre le 24 h':`entro ${ymd(dd)===tdy?'le '+hm:dd.toLocaleDateString('it-IT',{weekday:'short'})+' '+hm}`):b.status==='conf'?(b.date===tdy?'oggi '+esc(b.time):esc(fmtShort(b.date))+' '+esc(b.time)):'arrivata';
+  const phone=String(b.phone||'').replace(/[^\d+]/g,'');const waN=phone.replace(/^\+/,'').replace(/^(?!39)(3\d{8,9})$/,'39$1');
+  const waTxt=encodeURIComponent(`Gentile ${String(b.name||'').split(' ')[0]}, sono l’Accoglienza di Luxosa Messina Cavour. La contatto per la Sua richiesta di ${b.label}.`);
+  const acts=b.status==='new'?`<button class="btn" type="button" data-conf="${b._id}" ${D.canWrite?'':'disabled'}>Fissa l’orario</button>${phone?`<a class="btn ghost" href="${b.via==='wa'?`https://wa.me/${waN}?text=${waTxt}`:'tel:'+phone}" ${b.via==='wa'?'target="_blank" rel="noopener"':''}>${b.via==='wa'?'WhatsApp':'Chiama'}</a>`:''}`
+    :b.status==='conf'?`<button class="btn" type="button" data-adv="${b._id}" ${D.canWrite?'':'disabled'}>È arrivata</button><button class="btn ghost" type="button" data-conf="${b._id}" ${D.canWrite?'':'disabled'}>Sposta</button>`:'';
+  return `<article class="ticket ${b.status} ${late?'late':''}"><div class="th"><span>${esc(b.label)}${b.c==='pv'?` · ${eur(b.price||47)}`:''}</span><span class="timer">${right}</span></div>
+    <div class="tb"><b>${esc(b.name)}</b>
+      <span class="note">${b.status==='new'?`Preferisce ${esc(fmtShort(b.date)||'un giorno qualsiasi')} · ${esc(FASCE[b.fascia]||'')} · ${b.via==='wa'?'WhatsApp':'telefono'}`:`${esc(fmtDate(b.date))} alle ${esc(b.time||'')}`}</span>
+      <span class="note">${b.first?'<span class="pill br">Nuova cliente</span> ':''}${b.wait?'<span class="pill warn">in lista</span> ':''}${b.src&&b.src!=='diretto'?`<span class="pill">${esc(SOURCES[b.src]||b.src)}</span> `:''}${esc(b.phone)} · ${agoTxt(b.t)}</span>
+      ${b.note?`<span class="note" style="color:var(--ink)">«${esc(b.note)}»</span>`:''}</div>
+    ${acts?`<div class="tf">${acts}</div>`:''}</article>`;
+}
+function slotsFor(date){const h=HOURS[parseD(date).getDay()];if(!h)return [];const out=[];const now=new Date();const min=date===ymd(today0())?now.getHours()*60+now.getMinutes():0;for(let m=h[0];m<=h[1]-60;m+=30)if(m>min)out.push(`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);return out;}
+function confSheet(id){
+  const b=D.bookings.find(x=>x._id===id);if(!b)return;
+  let date=b.date&&isOpen(parseD(b.date))&&b.date>=ymd(today0())?b.date:ymd(nextOpen(today0()));
+  const pref=b.time||(b.fascia==='pom'?'15:00':'10:00');
+  const draw=()=>{const sl=slotsFor(date);$('#ct').innerHTML=sl.map(t=>`<option ${t===pref?'selected':''}>${t}</option>`).join('');$('#cWarn').innerHTML=sl.length?'':'<p class="hint warn">Giorno di chiusura: scelga un altro giorno.</p>';$('#cOk').disabled=!sl.length||!D.canWrite;};
+  sheet(`${head(esc(b.name)+' · '+esc(b.label),'Fissi l’orario')}
+    <div class="grid2"><label class="f">Giorno<input id="cd" type="date" value="${date}" min="${ymd(today0())}"></label><label class="f">Ora<select id="ct"></select></label></div>
+    <div id="cWarn"></div>
+    <p class="note">Preferenza della cliente: ${esc(fmtDate(b.date))}, ${esc((FASCE[b.fascia]||'').toLowerCase())}.</p>
+    <button class="btn" type="button" id="cOk">Conferma l’appuntamento</button>
+    <p class="note">La cliente vede la conferma sul telefono, nella scheda Prenota.</p>`);
+  draw();
+  $('#cd').addEventListener('input',e=>{date=e.target.value;draw();});
+  $('#cOk').addEventListener('click',()=>{const t=$('#ct').value;Store.upd(id,{status:'conf',date,time:t,t_conf:Date.now()});closeSheet();toast(`${b.name}: ${fmtShort(date)} alle ${t}.`);});
+}
+
+/* ===================== GESTIONALE ===================== */
+function rOwner(){
+  $('#view').innerHTML=`<div class="wrap pad" style="padding-bottom:24px"><div class="k-head"><div><span class="eyebrow">Gestionale della Maison</span><h2>Questa settimana</h2></div><span class="note" id="dLbl"></span></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="og"><div class="stack">
+      <section class="panel"><div class="panel-h"><h3>Richieste dal Flowit</h3><span class="note" id="bSum"></span></div><div id="books"></div><button class="btn ghost" type="button" data-go="prenota" style="align-self:flex-start">Aggiungi richiesta</button></section>
+      <section class="panel"><div class="panel-h"><h3>Le più richieste</h3></div><div id="top"></div></section>
+      <section class="panel"><div class="panel-h"><h3>Da dove arrivano</h3><span class="note">dai QR qui a fianco</span></div><div id="srcs"></div></section>
+    </div><div class="stack">
+      <section class="panel"><div class="panel-h"><h3>Prima Volta</h3><span class="note">posti a settimana</span></div>
+        <div class="grid2" style="align-items:end"><label class="f">Posti questa settimana<input id="pvMax" type="number" min="0" inputmode="numeric" value="${+D.cfg.pvMax||0}" ${D.canWrite?'':'disabled'}></label><p class="note" id="pvLeftTxt"></p></div></section>
+      <section class="panel"><div class="panel-h"><h3>Visibili nel Flowit</h3><span class="note">spenga quello che non offre</span></div>
+        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="aq" type="search" placeholder="Cerchi un’esperienza" aria-label="Cerchi un’esperienza" value="${esc(S.aq)}"></div>
+        <div class="avail" id="avail"></div></section>
+      <section class="panel"><div class="panel-h"><h3>QR da stampare</h3><span class="note">ognuno conta da dove arriva</span></div>
+        <label class="f" style="max-width:260px">Dove lo mette<select id="qrSel">${Object.entries(SOURCES).map(([k,n])=>`<option value="${k}" ${k===S.qrS?'selected':''}>${n}</option>`).join('')}</select></label>
+        <div class="qr-box"><img class="lg" src="media/img/logo.png" alt=""><div id="qr"></div><div class="lbl">Guardi le esperienze in video</div><div class="sub" id="qrUrl"></div></div></section>
+      <section class="panel"><div class="panel-h"><h3>Dati della demo</h3></div><p class="note">Cancella tutte le richieste e gli appuntamenti prima di mostrarlo.</p>
+        <button class="btn ghost ${S.resetArm?'danger':''}" type="button" data-act="reset" style="align-self:flex-start" ${D.canWrite?'':'disabled'}>Svuota tutto</button></section>
+    </div></div></div>`;
+  $('#aq').addEventListener('input',e=>{S.aq=e.target.value.trim().toLowerCase();drawAvail();});
+  $('#qrSel').addEventListener('change',e=>{S.qrS=e.target.value;drawQR();});
+  $('#pvMax').addEventListener('change',e=>{D.cfg.pvMax=Math.max(0,parseInt(e.target.value)||0);Store.saveCfg();toast('Posti della Prima Volta aggiornati nel Flowit.');});
+  fillOwner();drawQR();
+}
+function fillOwner(){
+  if(!$('#kpis'))return;
+  const wk=D.bookings.filter(b=>b.t>=weekStart());const pv=wk.filter(b=>b.c==='pv');const open=D.bookings.filter(b=>b.status==='new');
+  const late=open.filter(b=>Date.now()>deadline(b.t)).length;const conf=D.bookings.filter(b=>b.status==='conf');
+  $('#dLbl').textContent=today0().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  const z=v=>v?'':' zero';
+  $('#kpis').innerHTML=[['Richieste dal Flowit',wk.length,wk.length],['Prima Volta · '+eur(pv.length*47),pv.length,pv.length],['Da ricontattare'+(late?` · ${late} in ritardo`:''),open.length,open.length],['Appuntamenti fissati',conf.length,conf.length]]
+    .map(([l,v,r])=>`<div class="kpi"><div class="l">${l}</div><div class="v num${z(r)}">${v}</div></div>`).join('');
+  $('#bSum').textContent=D.bookings.length?`${D.bookings.length} in tutto`:'';
+  const st={new:['da ricontattare','warn'],conf:['fissato','ok'],done:['arrivata','ok']};
+  $('#books').innerHTML=D.bookings.length?D.bookings.slice(0,30).map(b=>`<div class="rowi"><span class="t">${b.status==='new'?agoTxt(b.t):esc(fmtShort(b.date))+'<br>'+esc(b.time||'')}</span><div><b>${esc(b.name)}</b> · ${esc(b.label)} <span class="pill ${st[b.status][1]}">${st[b.status][0]}</span>${b.first?' <span class="pill br">nuova</span>':''}<div class="note">${esc(b.phone)}${b.note?' · '+esc(b.note):''}</div></div><button class="x" type="button" data-del="${b._id}" aria-label="Tolga la richiesta di ${esc(b.name)}">×</button></div>`).join('')
+    :'<p class="note">Nessuna richiesta. Arrivano qui dai tasti «Prenoti» e «Richiedi» del Flowit.</p>';
+  const bars=(agg,empty)=>{const top=Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,6);const mx=top.length?top[0][1]:1;
+    return top.length?`<ul class="top-list">${top.map(([n,q])=>`<li><span>${esc(n)}</span><b class="num">${q}</b><span class="bar"><i style="width:${q/mx*100}%"></i></span></li>`).join('')}</ul>`:`<p class="note">${empty}</p>`;};
+  const a1={},a2={};D.bookings.forEach(b=>{a1[b.label]=(a1[b.label]||0)+1;const s=SOURCES[b.src]||'Aperto direttamente';a2[s]=(a2[s]||0)+1;});
+  $('#top').innerHTML=bars(a1,'Compare appena arrivano le prime richieste.');
+  $('#srcs').innerHTML=bars(a2,'Ogni QR porta la sua sigla: qui vede quale porta più richieste.');
+  const pl=$('#pvLeftTxt');if(pl)pl.textContent=`Prenotate ${pv.length} · restano ${pvLeft()}`;
+  const pm=$('#pvMax');if(pm&&document.activeElement!==pm)pm.value=+D.cfg.pvMax||0;
+  drawAvail();
+}
+function drawAvail(){
+  const box=$('#avail');if(!box)return;const q=S.aq;
+  box.innerHTML=ITEMS.filter(m=>!q||m.n.toLowerCase().includes(q)).map(m=>`<label><span>${esc(m.n)} <span class="note">${esc(m.k==='pv'?'Prima Volta':m.code)}</span>${hidden(m.c)?' <span class="pill warn">nascosta</span>':''}</span><input class="switch" type="checkbox" data-avail="${m.c}" ${hidden(m.c)?'':'checked'} ${D.canWrite?'':'disabled'} aria-label="${esc(m.n)} visibile"></label>`).join('');
+}
+function drawQR(){
+  const box=$('#qr');if(!box)return;box.innerHTML='';const url=SEDE.url+'#da-'+S.qrS;
+  $('#qrUrl').textContent=url;
+  if(window.QRCode){try{new QRCode(box,{text:url,width:180,height:180,colorDark:'#1C1A17',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}catch(e){box.textContent='QR non disponibile';}}
+  else box.innerHTML='<p class="sub">Il generatore di QR non si è caricato.</p>';
+}
+
+/* ===================== Schede ed eventi ===================== */
+function sheet(h){$('#sheetRoot').innerHTML=`<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet();});}
+function closeSheet(){$('#sheetRoot').innerHTML='';if(S.view==='agenda')rAgenda();}
+const head=(eb,t)=>`<div class="sheet-head"><div><span class="note">${eb}</span><h2>${t}</h2></div><button class="close" type="button" data-act="close" aria-label="Chiudi">×</button></div>`;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.classList.contains('tap')){const r=b.closest('.reel');const v=r.querySelector('video');if(v.paused){v.play().catch(()=>{});r.classList.remove('paused');}else{v.pause();r.classList.add('paused');}return;}
+  if(d.fcat){S.fcat=d.fcat;rFeed();return;}
+  if(d.cat){S.cat=d.cat;document.querySelectorAll('[data-cat]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===S.cat));rItems();return;}
+  if(d.book){openBook(d.book);return;}
+  if(d.pick){S.form.c=d.pick;rBook();return;}
+  if(d.play){videoSheet(d.play);return;}
+  if(d.go){location.hash=d.go;return;}
+  if(d.first){S.form.first=d.first;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));hints();return;}
+  if(d.fascia){S.form.fascia=d.fascia;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
+  if(d.via){S.form.via=d.via;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return;}
+  if(d.conf){confSheet(d.conf);return;}
+  if(d.adv){const o=D.bookings.find(x=>x._id===d.adv);Store.upd(d.adv,{status:'done',t_done:Date.now()});toast(`${o?o.name:''} è in Maison.`);return;}
+  if(d.del){Store.del(d.del);toast('Tolta.');return;}
+  switch(d.act){
+    case 'close':closeSheet();break;
+    case 'reset':
+      if(!S.resetArm){S.resetArm=true;b.classList.add('danger');b.textContent='Tocchi di nuovo per cancellare';setTimeout(()=>{S.resetArm=false;if(b.isConnected){b.classList.remove('danger');b.textContent='Svuota tutto';}},4000);}
+      else{S.resetArm=false;b.disabled=true;b.textContent='Cancello…';Store.reset().then(()=>{toast('Dati svuotati.');if(S.view==='gestionale')rOwner();});}
+      break;
+  }
+});
+document.addEventListener('change',e=>{
+  const a=e.target.closest('[data-avail]');
+  if(a){const k=a.dataset.avail;const s=new Set(D.cfg.hidden);a.checked?s.delete(k):s.add(k);D.cfg.hidden=[...s];Store.saveCfg();toast(a.checked?`${BY[k].n}: di nuovo visibile`:`${BY[k].n}: nascosta nel Flowit`);}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+setInterval(()=>{if(S.view==='agenda'&&!$('#sheetRoot').firstChild)rAgenda();},60e3);
+route();
+Store.init();
+}
+</script>
+</body>
+</html>
