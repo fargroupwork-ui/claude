@@ -50,14 +50,14 @@ voce("partite", "serate", "Le partite sul maxischermo", 0,
       "fr": ("Les matchs sur grand écran", "Foot et grands événements sur grand écran, avec le dîner de votre choix. Réservez la table face à l’écran."),
       "es": ("Los partidos en pantalla gigante", "Fútbol y grandes eventos en pantalla gigante, con la cena que prefieras. Reserva la mesa frente a la pantalla."),
       "zh": ("大屏幕看球", "在大屏幕上看足球和重大赛事，配上你喜欢的晚餐。预订屏幕前的桌位。")},
-     video="calcio", dur=120)
+     video="pub-tifo", dur=120)
 voce("compleanni-feste", "serate", "Compleanni e feste", 0,
      "Compleanni, feste e serate con musica dal vivo o dj set, anche in giardino. Diteci quanti siete e cosa festeggiate.",
      {"en": ("Birthdays and parties", "Birthdays, parties and nights with live music or a DJ set, in the garden too. Tell us how many you are and what you are celebrating."),
       "fr": ("Anniversaires et fêtes", "Anniversaires, fêtes et soirées avec musique live ou DJ set, aussi dans le jardin. Dites-nous combien vous êtes et ce que vous fêtez."),
       "es": ("Cumpleaños y fiestas", "Cumpleaños, fiestas y noches con música en directo o DJ set, también en el jardín. Dinos cuántos sois y qué celebráis."),
       "zh": ("生日与派对", "生日、派对，以及现场音乐或 DJ 之夜，花园里也可以。告诉我们人数和庆祝的内容。")},
-     video="brindisi", div=1, dur=180)
+     video="compleanno", div=1, dur=180)
 
 # ── Panini e burger ────────────────────────────────────────────────────────
 voce("bounty-burger", "panini", "Bounty Burger", 9.9,
@@ -86,7 +86,7 @@ voce("union-jack", "panini", "Union Jack", 12,
       "fr": ("Union Jack", "Génisse grillée, provola panée, roquette, mortadelle et mayonnaise."),
       "es": ("Union Jack", "Ternera a la parrilla, provola empanada, rúcula, mortadela y mayonesa."),
       "zh": ("Union Jack 汉堡", "烤小母牛肉饼、炸普罗沃拉奶酪、芝麻菜、意式肉肠和蛋黄酱。")},
-     video="smash")
+     video="burger-build")
 voce("bufalo-cheeseburger", "panini", "Bufalo CheeseBurger", 11,
      "Hamburger di bufalo 100% italiano, bacon affumicato, rösti di patata, cheddar, cipolla fresca, insalata, pomodoro e maionese.",
      {"en": ("Buffalo Cheeseburger", "100% Italian buffalo burger, smoked bacon, potato rösti, cheddar, fresh onion, lettuce, tomato and mayonnaise."),
@@ -113,14 +113,14 @@ voce("t-bone-steak", "carne", "T-Bone Steak", 25,
       "fr": ("T-Bone Steak", "Pie rouge de Bohême de 500/600 g avec l’os en T entre filet et faux-filet. Saignant, à point ou bien cuit."),
       "es": ("T-Bone Steak", "Ternera pinta bohemia de 500/600 g con el hueso en T entre solomillo y lomo. Poco hecha, al punto o muy hecha."),
       "zh": ("T 骨牛排", "500/600 克波希米亚花牛，T 形骨两侧是菲力和西冷。可选三分、五分或全熟。")},
-     video="bistecca", spec=1)
+     video="tbone", spec=1)
 voce("bountykillermix", "carne", "BountyKillerMix", 22,
      "Per due: capocollo, burger di angus, salsiccia, würstel bavarese, arrosticini, torcinelli, verdure al forno, patatine, iceberg e pannocchie grigliate.",
      {"en": ("BountyKillerMix", "For two: capocollo, Angus burger, sausage, Bavarian frankfurter, lamb skewers, torcinelli, roast vegetables, fries, iceberg lettuce and grilled corn."),
       "fr": ("BountyKillerMix", "Pour deux : capocollo, burger d’angus, saucisse, saucisse bavaroise, brochettes, torcinelli, légumes rôtis, frites, iceberg et maïs grillé."),
       "es": ("BountyKillerMix", "Para dos: capocollo, burger de angus, salchicha, salchicha bávara, brochetas, torcinelli, verduras al horno, patatas, iceberg y mazorcas a la parrilla."),
       "zh": ("Bounty 双人烤肉拼盘", "两人份：意式猪颈肉、安格斯肉饼、香肠、巴伐利亚香肠、羊肉串、羊肠卷、烤蔬菜、薯条、生菜和烤玉米。")},
-     video="grigliata", spec=1, div=1)
+     video="grigliata-mix", spec=1, div=1)
 voce("grigliata-mista", "carne", "Grigliata Mista", 9.9,
      "Grigliata di suino: capocollo, arrosticini, salsiccia, costata e bombetta.",
      {"en": ("Mixed grill", "Pork mixed grill: capocollo, skewers, sausage, chop and bombetta."),
@@ -165,7 +165,7 @@ voce("bacon-cheese-potatoes", "antipasti", "Bacon Cheese Potatoes", 6,
       "fr": ("Bacon Cheese Potatoes", "Frites dorées et croustillantes, éclats de bacon et cheddar fondu."),
       "es": ("Bacon Cheese Potatoes", "Patatas fritas doradas y crujientes, trocitos de bacon y cheddar fundido."),
       "zh": ("培根芝士薯条", "金黄酥脆的薯条，撒上培根碎和融化的切达奶酪。")},
-     video="patatine")
+     )
 voce("mega-mix", "antipasti", "Mega Mix", 12,
      "Per due: onion ring, sovracosce di pollo, gouda ring, cabra queso, mini croquetas, philadelphia snack e croquetas di jamón serrano.",
      {"en": ("Mega Mix", "For two: onion rings, chicken thighs, gouda rings, cabra queso, mini croquetas, Philadelphia bites and serrano ham croquetas."),
@@ -255,11 +255,11 @@ voce("birre-alla-spina", "bere", "Birre alla spina", 0,
       "fr": ("Bières pression", "Les bières du comptoir, toujours fraîches. Demandez la liste du soir en salle."),
       "es": ("Cervezas de barril", "Las cervezas de barra, siempre frescas. Pide la lista de esta noche en sala."),
       "zh": ("生啤", "吧台现打啤酒，始终新鲜。今晚的酒单请在店内询问。")},
-     video="birra", pz2=1)
+     video="spina", pz2=1)
 
 # in home, nell'ordine del feed: solo le voci con il video
 HOME = ["bounty-burger", "il-cervellone", "t-bone-steak", "triple-triple-triple", "mangia-e-vinci",
-        "bountykillermix", "partite", "chicken-killer", "bacon-cheese-potatoes",
+        "bountykillermix", "partite", "chicken-killer",
         "union-jack", "compleanni-feste", "churros", "birre-alla-spina"]
 BEST = ["bounty-burger", "il-cervellone", "t-bone-steak", "mangia-e-vinci"]
 

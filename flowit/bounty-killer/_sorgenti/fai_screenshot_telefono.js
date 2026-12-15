@@ -13,9 +13,9 @@ let p=await nuova();await p.screenshot({path:'shots/video.png'});
 await ev(p,()=>document.querySelector('#langBtn').click());await p.waitForTimeout(900);await p.screenshot({path:'shots/lingue.png'});await p.close();
 p=await nuova();await ev(p,()=>document.querySelector('.fm-toggle').click());await p.waitForTimeout(1200);await p.screenshot({path:'shots/servizi.png'});await p.close();
 p=await nuova();await ev(p,()=>document.querySelector('.reel.on [data-info]').click());await p.waitForTimeout(1500);await p.screenshot({path:'shots/scheda.png'});await p.close();
-p=await nuova();await ev(p,()=>document.querySelector('.reel.on [data-add]').click());await p.waitForTimeout(1500);
+p=await nuova();await ev(p,()=>{const f=document.getElementById('feed');f.scrollTo({top:0,behavior:'instant'})});await p.waitForTimeout(1800);   /* l'ordine si fa col Bounty Burger, il primo del feed */
+await ev(p,()=>document.querySelector('.reel.on [data-add]').click());await p.waitForTimeout(1500);
 const ck=async s=>{await ev(p,s=>{const e=[...document.querySelectorAll(s)].filter(x=>x.offsetParent);e[0].click()},s);await p.waitForTimeout(1100);};
-await ck('.fwo-btn');await ck('.wnext');
-await ev(p,()=>{[...document.querySelectorAll('.bk-cell')].filter(x=>x.offsetParent&&x.innerText.trim()=='18')[0].click()});await p.waitForTimeout(800);await ck('.wnext');
-await ev(p,()=>{[...document.querySelectorAll('.bk-time')].find(x=>x.innerText.trim()=='20:30').click()});await p.waitForTimeout(900);await p.screenshot({path:'shots/prenotazione.png'});await p.close();
+await ck('#fwoYes');await p.fill('#fwoTav','12');await ev(p,()=>document.activeElement.blur());await p.waitForTimeout(700);
+await p.screenshot({path:'shots/prenotazione.png'});await p.close();   /* il passo del numero del tavolo (ristorazione) */
 console.log(errs.join('\n')||'ok');await b.close();})();

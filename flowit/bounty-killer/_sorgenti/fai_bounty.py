@@ -108,6 +108,57 @@ STR = {
    orderSubSaved="你收藏的内容。", reqOpt="给酒吧的备注（例如几位），可选",
    searchPh="搜索菜品…", waHi="你好 Bounty Killer！我想预约：", wizOp="区域"),
 }
+# ── ristorazione: «Ordina al tavolo» (numero del tavolo, come l'Ostería) o «Prenota un tavolo» ──
+# Le chiavi table/tablePh/tableReq sono quelle del motore 00 (il passo del numero del tavolo).
+RIST = {
+ "it": dict(cardChef1="Al pub ordini dal telefono col numero del tavolo; da casa prenoti il tavolo.", expLead="Al Bounty Killer guardi i piatti e le serate in video: al tavolo ordini dal telefono, da casa prenoti il tavolo.", demo="Demo: l’ordine e la prenotazione arrivano al pub ed entrano nel gestionale.", add="Aggiungi", addOrder="Aggiungi all'ordine", addOrder_serate="Aggiungi la serata", order="Il tuo ordine", seeOrder="Ordine",
+   tabOrder="Ordine", toOrder="Da ordinare", bkAsk="Come vuoi fare?", bkYes="Ordina al tavolo", bkNo="Prenota un tavolo",
+   orderSub="Sei al pub? Ordina. Non ancora? Prenota.", orderSubTav="Giorno e ora: poi prenoti il tavolo.",
+   table="Numero del tavolo", tablePh="es. 12", tableReq="Scrivi il numero del tavolo", tavSend="Invia l'ordine", wizBack="Indietro",
+   tavDoneTitle="Ordine inviato", tavDoneSub="È arrivato al banco: te lo portiamo al tavolo.", tavLbl="Numero tavolo", tavFail="L'ordine non è partito: chiamaci un cameriere.",
+   bkKicker="Prenota un tavolo", bkTitle="Prenota in tre passi", bkLead="Scegli il giorno e l’ora: ti confermiamo il tavolo.",
+   bkDoneSub="La richiesta è arrivata: ti confermiamo il tavolo.", bkDoneFail="La richiesta non è partita: chiamaci al pub.",
+   bkTavolo="Tavolo", emptyOrder="Ancora niente nell’ordine. Scorri il menu e tocca Aggiungi, oppure prenota un tavolo qui sotto.",
+   doneAdd="Aggiungi altro", dolceNudge="Prima di chiudere, un dolce?", extraNudge="Prima di inviare, aggiungi qualcos’altro?"),
+ "en": dict(cardChef1="At the pub you order from your phone with your table number; from home you book a table.", expLead="At Bounty Killer you watch the dishes and nights on video: at the table you order from your phone, from home you book a table.", demo="Demo: orders and bookings reach the pub and go into the dashboard.", add="Add", addOrder="Add to the order", addOrder_serate="Add the night", order="Your order", seeOrder="Order",
+   tabOrder="Order", toOrder="To order", bkAsk="How do you want to go?", bkYes="Order at the table", bkNo="Book a table",
+   orderSub="At the pub? Order. Not yet? Book.", orderSubTav="Day and time, then you book the table.",
+   table="Table number", tablePh="e.g. 12", tableReq="Enter your table number", tavSend="Send the order", wizBack="Back",
+   tavDoneTitle="Order sent", tavDoneSub="It reached the bar: we bring it to your table.", tavLbl="Table number", tavFail="The order didn’t go through: call a waiter.",
+   bkKicker="Book a table", bkTitle="Book in three steps", bkLead="Pick the day and the time: we confirm your table.",
+   bkDoneSub="Your request is in: we confirm your table.", bkDoneFail="The request didn’t go through: call the pub.",
+   bkTavolo="Table", emptyOrder="Nothing in the order yet. Browse the menu and tap Add, or book a table below.",
+   doneAdd="Add something else", dolceNudge="Before you close, a dessert?", extraNudge="Before sending, add something else?"),
+ "fr": dict(cardChef1="Au pub, on commande depuis le téléphone avec le numéro de table ; de chez soi, on réserve la table.", expLead="Au Bounty Killer vous regardez les plats et les soirées en vidéo : à table vous commandez depuis le téléphone, de chez vous vous réservez.", demo="Démo : commandes et réservations arrivent au pub et entrent dans le logiciel de gestion.", add="Ajouter", addOrder="Ajouter à la commande", addOrder_serate="Ajouter la soirée", order="Votre commande", seeOrder="Commande",
+   tabOrder="Commande", toOrder="À commander", bkAsk="Comment voulez-vous faire ?", bkYes="Commander à table", bkNo="Réserver une table",
+   orderSub="Au pub ? Commandez. Pas encore ? Réservez.", orderSubTav="Le jour et l’heure : puis vous réservez la table.",
+   table="Numéro de table", tablePh="ex. 12", tableReq="Écrivez le numéro de table", tavSend="Envoyer la commande", wizBack="Retour",
+   tavDoneTitle="Commande envoyée", tavDoneSub="Elle est arrivée au comptoir : on vous l’apporte à table.", tavLbl="Numéro de table", tavFail="La commande n’est pas partie : appelez un serveur.",
+   bkKicker="Réserver une table", bkTitle="Réservez en trois étapes", bkLead="Choisissez le jour et l’heure : nous confirmons votre table.",
+   bkDoneSub="Votre demande est arrivée : nous confirmons votre table.", bkDoneFail="La demande n’est pas partie : appelez le pub.",
+   bkTavolo="Table", emptyOrder="Rien dans la commande pour l’instant. Parcourez le menu et touchez Ajouter, ou réservez une table ci-dessous.",
+   doneAdd="Ajouter autre chose", dolceNudge="Avant de finir, un dessert ?", extraNudge="Avant d’envoyer, autre chose ?"),
+ "es": dict(cardChef1="En el pub pides desde el móvil con el número de mesa; desde casa reservas la mesa.", expLead="En el Bounty Killer ves los platos y las noches en vídeo: en la mesa pides desde el móvil, desde casa reservas mesa.", demo="Demo: pedidos y reservas llegan al pub y entran en el gestor.", add="Añadir", addOrder="Añadir al pedido", addOrder_serate="Añadir la noche", order="Tu pedido", seeOrder="Pedido",
+   tabOrder="Pedido", toOrder="Por pedir", bkAsk="¿Cómo quieres hacerlo?", bkYes="Pedir en la mesa", bkNo="Reservar mesa",
+   orderSub="¿En el pub? Pide. ¿Aún no? Reserva.", orderSubTav="Día y hora: luego reservas la mesa.",
+   table="Número de mesa", tablePh="ej. 12", tableReq="Escribe el número de mesa", tavSend="Enviar el pedido", wizBack="Atrás",
+   tavDoneTitle="Pedido enviado", tavDoneSub="Ha llegado a la barra: te lo llevamos a la mesa.", tavLbl="Número de mesa", tavFail="El pedido no salió: llama a un camarero.",
+   bkKicker="Reservar mesa", bkTitle="Reserva en tres pasos", bkLead="Elige el día y la hora: te confirmamos la mesa.",
+   bkDoneSub="Tu solicitud ha llegado: te confirmamos la mesa.", bkDoneFail="La solicitud no salió: llama al pub.",
+   bkTavolo="Mesa", emptyOrder="Todavía nada en el pedido. Recorre la carta y toca Añadir, o reserva una mesa aquí abajo.",
+   doneAdd="Añadir algo más", dolceNudge="Antes de cerrar, ¿un postre?", extraNudge="Antes de enviar, ¿añades algo más?"),
+ "zh": dict(cardChef1="在店里用手机按桌号点单；在家里预订桌位。", expLead="在 Bounty Killer 看菜品和主题之夜的视频：在桌边用手机点单，在家里预订桌位。", demo="演示：订单和预订会直接到酒吧，并进入管理后台。", add="加入", addOrder="加入订单", addOrder_serate="加入活动", order="你的订单", seeOrder="订单",
+   tabOrder="订单", toOrder="待点", bkAsk="你想怎么做？", bkYes="在桌边点单", bkNo="预订桌位",
+   orderSub="已经在店里？点单。还没到？预订。", orderSubTav="选日期和时间，然后预订桌位。",
+   table="桌号", tablePh="例如 12", tableReq="请填写桌号", tavSend="发送订单", wizBack="返回",
+   tavDoneTitle="订单已发送", tavDoneSub="订单已到吧台：我们会送到你的桌上。", tavLbl="桌号", tavFail="订单未发送成功：请叫服务员。",
+   bkKicker="预订桌位", bkTitle="三步完成预订", bkLead="选择日期和时间：我们会确认你的桌位。",
+   bkDoneSub="请求已收到：我们会确认你的桌位。", bkDoneFail="请求未发送成功：请致电酒吧。",
+   bkTavolo="桌位", emptyOrder="订单里还没有内容。滑动看看菜单点“加入”，或在下方预订桌位。",
+   doneAdd="再加点别的", dolceNudge="结束前，来份甜点？", extraNudge="发送前，再加点别的？"),
+}
+for _l, _d in RIST.items():
+    STR[_l].update(_d)
 # il bottone della scheda cerca addOrder_<sezione>: per i piatti vale la frase generica
 for _l, _d in STR.items():
     for _c in B.CATS:
@@ -117,28 +168,28 @@ TUT = {
  "it": [("Si sfoglia così", "Scorri verso l'alto col dito: ogni video è un piatto o una serata del Bounty Killer."),
         ("Un tocco apre i dettagli", "Sul video o sul tasto «Dettagli»: si apre la scheda del piatto."),
         ("Il menu, per sezione", "Da qui entri nelle serate, nei panini, nella carne alla brace e nei dolci."),
-        ("«Prenota» mette in lista", "Il piatto o la serata entra nella tua prenotazione. Ne puoi mettere più di uno."),
-        ("E si chiude in tre passi", "Giorno e ora, nome e telefono. Fine.")],
+        ("«Aggiungi» mette in lista", "Il piatto entra nel tuo ordine. Ne puoi mettere più di uno."),
+        ("Ordina o prenota", "Al pub scrivi il numero del tavolo e invii. Da casa prenoti il tavolo: giorno, ora, nome e telefono.")],
  "en": [("That's how you browse", "Swipe up with your finger: every video is a Bounty Killer dish or night."),
         ("One tap opens the details", "Tap the video or the details button: the dish card opens."),
         ("The menu, by section", "From here you reach the nights, the burgers, the grill and the desserts."),
-        ("“Book” adds it to your booking", "The dish or night goes into your booking. You can add more than one."),
-        ("And it ends in three steps", "Day and time, name and phone. Done.")],
+        ("“Add” puts it on your list", "The dish goes into your order. You can add more than one."),
+        ("Order or book", "At the pub, enter your table number and send. From home, book a table: day, time, name and phone.")],
  "fr": [("On fait défiler comme ça", "Faites glisser vers le haut : chaque vidéo est un plat ou une soirée du Bounty Killer."),
         ("Un geste ouvre les détails", "Sur la vidéo ou sur le bouton des détails : la fiche du plat s’ouvre."),
         ("Le menu, par section", "D’ici vous allez aux soirées, aux burgers, aux grillades et aux desserts."),
-        ("« Réserver » l’ajoute à la réservation", "Le plat ou la soirée entre dans votre réservation. Vous pouvez en ajouter plusieurs."),
-        ("Et c’est fini en trois étapes", "Le jour et l’heure, le nom et le téléphone. C’est tout.")],
+        ("« Ajouter » le met dans la liste", "Le plat entre dans votre commande. Vous pouvez en ajouter plusieurs."),
+        ("Commander ou réserver", "Au pub, écrivez le numéro de table et envoyez. De chez vous, réservez une table : jour, heure, nom et téléphone.")],
  "es": [("Se desliza así", "Desliza hacia arriba con el dedo: cada vídeo es un plato o una noche del Bounty Killer."),
         ("Un toque abre los detalles", "En el vídeo o en el botón de detalles: se abre la ficha del plato."),
         ("La carta, por sección", "Desde aquí entras en las noches, las hamburguesas, la brasa y los postres."),
-        ("«Reservar» lo añade a la reserva", "El plato o la noche entra en tu reserva. Puedes añadir más de uno."),
-        ("Y se cierra en tres pasos", "Día y hora, nombre y teléfono. Listo.")],
+        ("«Añadir» lo pone en la lista", "El plato entra en tu pedido. Puedes añadir más de uno."),
+        ("Pide o reserva", "En el pub escribe el número de mesa y envía. Desde casa reservas mesa: día, hora, nombre y teléfono.")],
  "zh": [("这样浏览", "用手指向上滑：每个视频都是 Bounty Killer 的一道菜或一个主题之夜。"),
         ("点一下看详情", "点视频或详情按钮：打开菜品介绍。"),
         ("按分类的菜单", "从这里进入主题之夜、汉堡、炭烤和甜点。"),
-        ("“预约”加入预约", "菜品或活动会加入你的预约，可以加不止一项。"),
-        ("三步完成", "日期和时间、姓名和电话。完成。")],
+        ("“加入”放进清单", "菜品会加入你的订单，可以加不止一项。"),
+        ("点单或预订", "在店里填写桌号并发送；在家里预订桌位：日期、时间、姓名和电话。")],
 }
 TUT_G = [("up", None), ("tap", "dett"), ("tap", "menu"), ("tap", "add"), ("tap", "ord")]
 
@@ -280,6 +331,35 @@ def fai_index():
     s = sostituisci(s, " const dur=Math.max(5,Math.min(480,righe.reduce((a,r)=>a+r.dur*r.qty,0)));", " const dur=bkDurata();")
     # al pub non si sceglie il tavolo: la prenotazione va al primo tavolo libero (risorsa vuota)
     s = sostituisci(s, "                      (bar?bar.name:''),righe,'ok');}catch(_e){}", "                      '',righe,'ok');}catch(_e){}")
+    # ── ristorazione: il bivio «Ordina al tavolo» / «Prenota un tavolo» (vedi fw-ordina-ristorazione.js)
+    s = blocco(s, "try{(function(){\n  var foot=document.getElementById('ofoot')", "/* ═══ fine FW-PRENOTA2 js ═══ */",
+               open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fw-ordina-ristorazione.js"), encoding="utf8").read())
+    s = sostituisci(s, "#ofoot .fwo-t2w{display:none}\n",
+                    "#ofoot .fwo-t2w{display:none}\n#ofoot.fwo-tav .fwo-t2w{display:grid!important}\n#ofoot.fwo-tav .fwo-ask{display:none!important}\n")
+    s = sostituisci(s, "</style>\n<style id=\"fw-piede2\">",
+                    "/* ristorazione: le due scelte sono frasi, non Sì/No: vanno sotto la domanda, larghe metà ciascuna */\n"
+                    "#ofoot .fwo-ask{flex-direction:column;align-items:stretch!important}\n"
+                    "#ofoot .fwo-row{display:grid!important;grid-template-columns:1fr 1fr}\n"
+                    "#ofoot .fwo-row .fwo-btn{min-height:50px;height:auto;padding:6px 10px;font-size:.9rem;line-height:1.15;white-space:normal}\n"
+                    "#ofoot .fwo-t2w{order:4;padding-top:12px;border-top:1px solid var(--line)}\n"
+                    "#ofoot .fwo-t2w .bk-form{display:block}\n#ofoot .fwo-t2w .bk-form input{width:100%;font-size:1.3rem;text-align:center}\n"
+                    "</style>\n<style id=\"fw-piede2\">")
+    # «Prenota un tavolo» anche senza piatti: in lista va la riga «Tavolo», a prezzo zero
+    s = sostituisci(s, " if(!ids.length){toast(t('emptyOrder'));return;}\n if(!bookState.op)", " if(!bookState.op)")
+    s = sostituisci(s, " const righe=ids.map(k=>{", " const righe=!ids.length?[{id:'tavolo',name:t('bkTavolo'),qty:1,price:0,dur:(+fwOre().durata_default)||90,scelta:'',nota:''}]:ids.map(k=>{")
+    s = sostituisci(s, "const ok=ids.length&&bookState.op&&", "const ok=bookState.op&&")
+    s = sostituisci(s, " $('#dfTitle').textContent=t('bkDoneTitle');", " {const c=document.getElementById('dfCal');if(c)c.style.display='';}\n $('#doneFull').classList.toggle('df-solotav',!(B.items||[]).some(r=>r.id!=='tavolo'));\n $('#dfTitle').textContent=t('bkDoneTitle');")
+    s = sostituisci(s, "$('#dfRecap').innerHTML=(B.items||[]).map(", "$('#dfRecap').innerHTML=(B.items||[]).filter(r=>r.id!=='tavolo').map(")
+    # «Prenota un tavolo» si raggiunge anche dal Menu, senza piatti in lista
+    s = sostituisci(s, "  items.push({attr:'data-feed=\"best\"',lab:t('best'),dot:STAR});\n",
+                    "  items.push({attr:'data-feed=\"best\"',lab:t('best'),dot:STAR});\n"
+                    "  items.push({attr:'data-act=\"prenota\"',lab:t('bkNo'),dot:'<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg>'});\n")
+    s = sostituisci(s, "classic=e.target.closest('[data-act=\"classic\"]');if(classic){",
+                    "classic=e.target.closest('[data-act=\"classic\"]');if(e.target.closest('[data-act=\"prenota\"]')){closeCat();openOrd('ordine');setTimeout(()=>{const n=document.getElementById('fwoNo');if(n)n.click();},380);return;}if(classic){")
+    # ristorazione: niente WhatsApp (CONFIG.wa vuoto), il tasto verde della conferma non serve
+    s = sostituisci(s, "</style>\n<style id=\"fw-piede2\">", "#doneFull #dfWa{display:none!important}\n"
+                    "#ofoot:not(.fwo-tav) .fwo-t2w{display:none!important}\n#ofoot.fwo-vuoto .tot{display:none!important}\n"
+                    "#doneFull.df-solotav .df-recap,#doneFull.df-solotav .df-tot{display:none!important}\n</style>\n<style id=\"fw-piede2\">")
     open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(s)
     return s
 

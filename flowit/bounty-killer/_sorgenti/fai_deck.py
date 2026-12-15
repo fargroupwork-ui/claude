@@ -34,11 +34,11 @@ TESTI = [
     ("Una proposta per il vostro studio.", "Una proposta per il vostro pub."),
     # 2 · da dove partiamo
     ("<h2>35 recensioni a 4,8 su Google.<br>Ora serve un posto dove si prenota.</h2>",
-     "<h2>Il Bounty si vede già nei reel.<br>Ora serve un posto dove si prenota.</h2>"),
+     "<h2>Il Bounty si vede già nei reel.<br>Ora serve un posto dove si ordina e si prenota.</h2>"),
     ("Per un turno in sala, la prima lezione o un posto a un evento si scrive un’email o si chiama.",
      "Per un tavolo, una squadra al Cervellone o una festa si scrive su WhatsApp o si chiama."),
     ("Si sceglie la sala, la lezione o l’evento, il giorno e l’ora: la prenotazione arriva a voi.",
-     "Si sceglie la serata o il piatto, il giorno e l’ora: la prenotazione arriva a voi."),
+     "Al tavolo si ordina dal telefono col numero del tavolo; da casa si prenota il tavolo. Tutto arriva a voi."),
     ("Multitraccia, presa diretta, mixing, mastering: per chi non vi conosce sono parole in una bio.",
      "Burger, burrito e carne alla brace, sul sito, sono un nome, due righe e un prezzo."),
     ("Ogni servizio in un video di pochi secondi: si vede la sala, la regia, la lezione.",
@@ -77,7 +77,12 @@ TESTI = [
     ("Manda lo studio alla sua band con un tocco.", "Manda il Cervellone alla sua squadra con un tocco."),
     # 7 · dal video al contatto
     ("<h3>Prenota il turno</h3><p>Dalla sala che ha visto sceglie il giorno e l’ora: entra nella vostra agenda.</p>",
-     "<h3>Prenota il tavolo</h3><p>Dalla serata o dal piatto che ha visto sceglie il giorno e l’ora: entra nella vostra agenda.</p>"),
+     "<h3>Ordina dal tavolo</h3><p>Al pub sceglie dai video, scrive il numero del tavolo e invia: l’ordine arriva al banco.</p>"),
+    ("<h3>Arriva già completa</h3><p>Sapete prima chi viene, per cosa, il giorno e l’ora.</p>",
+     "<h3>Prenota il tavolo</h3><p>Da casa sceglie il giorno e l’ora, anche senza scegliere i piatti: entra nella vostra agenda.</p>"),
+    ("<h2>Guarda, sceglie, prenota.</h2>", "<h2>Guarda, sceglie, ordina o prenota.</h2>"),
+    ("<b>Senza intermediari.</b> Le prenotazioni arrivano a voi.", "<b>Senza intermediari.</b> Ordini e prenotazioni arrivano a voi."),
+    ('<div class="cap" style="margin-top:22px">La prenotazione', '<div class="cap" style="margin-top:22px">L’ordine al tavolo'),
     ("<h3>Anche a studio chiuso</h3><p>Il sabato, la domenica, di notte: la prenotazione arriva lo stesso.</p>",
      "<h3>Anche col locale pieno</h3><p>Il sabato sera nessuno deve rispondere al telefono: la prenotazione arriva lo stesso.</p>"),
     # 8 · pub, social e Google
@@ -98,7 +103,7 @@ TESTI = [
      "<p>I reel del Cervellone e di Mangia e Vinci: partiamo da quelli.</p>"),
     # 11 · il gestionale
     ("<li>Turni, lezioni e posti agli eventi arrivano nel gestionale, con giorno e ora già scritti</li>",
-     "<li>Tavoli, squadre e feste arrivano nel gestionale, con giorno e ora già scritti</li>"),
+     "<li>Ordini dal tavolo e prenotazioni arrivano nel gestionale, col tavolo o con giorno e ora già scritti</li>"),
     ("<li>Servizi, corsi, eventi, video e orari li cambiate dal telefono</li>",
      "<li>Piatti, prezzi, serate, video e orari li cambiate dal telefono</li>"),
     ("<li>Con il Gestionale Pro, il report del mese: quali servizi guardano di più</li>",

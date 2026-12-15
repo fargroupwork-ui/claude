@@ -9,6 +9,9 @@ await ctx.addInitScript(()=>{if(localStorage.getItem('fwdemo-bountykiller-pro-al
  add(2,6,0,'21:00',90,'Cliente di esempio','3200000011',[{id:'bounty-burger',name:'Bounty Burger',qty:2,price:9.9,dur:15},{id:'birre-alla-spina',name:'Birre alla spina',qty:2,price:0,dur:15}],19.8);
  add(3,12,1,'20:30',180,'Festa di esempio','3200000012',[{id:'compleanni-feste',name:'Compleanni e feste',qty:1,price:0,dur:180}],0);
  add(4,3,3,'20:00',120,'Tavolo di esempio','3200000013',[{id:'mangia-e-vinci',name:'Mangia e Vinci',qty:1,price:0,dur:120}],0);
+ const tav=(k,ago,n,items,tot)=>{const id=now*10+k;o[id]={id,ts:now-ago*60,table:'Tavolo '+n,contact:'',items,total:tot,quando:null,risorsa:'',stato:'ok',origine:'flowit'}};
+ tav(5,4,7,[{id:'bounty-burger',name:'Bounty Burger',qty:2,price:9.9,dur:15},{id:'bacon-cheese-potatoes',name:'Bacon Cheese Potatoes',qty:1,price:6,dur:15}],25.8);
+ tav(6,12,12,[{id:'t-bone-steak',name:'T-Bone Steak',qty:1,price:25,dur:15}],25);
  localStorage.setItem('fwdemo-bountykiller-pro-all',JSON.stringify({stato:null,v:0,ordini:o,eventi:[]}));});
 const g=await ctx.newPage();const errs=[];g.on('pageerror',e=>errs.push(e.message));
 await g.goto('http://localhost:8771/gestionale.html');await g.waitForTimeout(2500);await g.fill('#pw','1234');await g.keyboard.press('Enter');await g.waitForTimeout(3000);
