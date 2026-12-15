@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flowit × Bounty Killer Pub</title>
-<meta name="claude:search" content="Presentazione a slide di Flowit per un pub western: catalogo in video dal telefono, ordini dal tavolo con il QR, iscrizioni a quiz e sfide, gestionale e prezzi. Si sfoglia con le frecce, una slide alla volta, su fondi viola, bianchi e neri, con telefoni che mostrano i video del locale. Proposta commerciale, pitch deck.">
+<meta name="claude:search" content="Presentazione a slide di Flowit per un pub con cucina e serate: catalogo in video dal telefono, prenotazioni, gestionale e prezzi. Si sfoglia con le frecce, una slide alla volta, su fondi viola, bianchi e neri. Proposta commerciale, pitch deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--viola:#6C2BFF;--lime:#CBFF1F;--ink:#131313;--carta:#F7F7F7;--bianco:#FFFFFF;--muted:#8A8A8A;--forte:#3F3F3F;--bordo:#E7E7EA;--scuro:#141414;--scuro2:#1E1E1E}
+:root{--viola:#6C2BFF;--viola2:#7B45FF;--lime:#CBFF1F;--ink:#131313;--carta:#F7F7F7;--bianco:#FFFFFF;--muted:#8A8A8A;--forte:#3F3F3F;--bordo:#E7E7EA;--scuro:#141414;--scuro2:#1E1E1E;--scuro3:#262626}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#0b0b0c;height:100%}
 body{font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -27,10 +27,10 @@ h2 .v{color:var(--viola)}
 .scuro .sub,.viola .sub{color:rgba(247,248,248,.86)}
 .sub b{font-weight:700}
 .pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none}
-.pill.l{background:var(--lime);color:#1a2004}
+.pill.l{background:var(--lime);color:#1a2004}.pill.v{background:var(--viola);color:#fff}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--bianco);border:1px solid var(--bordo);border-radius:22px;padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.04)}
+.card{background:var(--bianco);border:1px solid var(--bordo);border-radius:22px;padding:26px 26px;box-shadow:0 6px 24px rgba(0,0,0,.04)}
 .scuro .card{background:var(--scuro2);border-color:#2A2A2A;box-shadow:none}
 .viola .card{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14);box-shadow:none}
 .card h3{font-size:19px;font-weight:700;line-height:1.2;margin:14px 0 8px}
@@ -42,266 +42,164 @@ h2 .v{color:var(--viola)}
 .scuro .ico svg,.viola .ico svg{stroke:#1a2004}
 .banda{margin-top:22px;background:var(--lime);color:#1a2004;border-radius:16px;padding:16px 22px;font-size:16px;line-height:1.4}
 .banda b{font-weight:800}
+/* oggi / con flowit */
 .oc .k{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .oc .k.f{color:var(--viola)}
-.oc p{font-size:17px;line-height:1.45;color:var(--forte)}
+.oc p{font-size:18px;line-height:1.45;color:var(--forte)}
 .oc p.fp{color:var(--ink)}
 .oc hr{border:0;border-top:1px solid var(--bordo);margin:16px 0}
-/* telefono */
+/* telefono vero */
 .iph{--w:230px;position:relative;width:var(--w);aspect-ratio:71.5/149.6;flex:none}
-.iph .fr{position:absolute;inset:0;border-radius:calc(var(--w)*.205);background:linear-gradient(135deg,#5b5955 0%,#1d1c1b 10%,#4a4845 24%,#151514 50%,#3d3b38 74%,#121211 90%,#3a3835 100%);box-shadow:0 calc(var(--w)*.16) calc(var(--w)*.22) calc(var(--w)*-.07) rgba(10,8,6,.5),0 calc(var(--w)*.03) calc(var(--w)*.06) rgba(10,8,6,.22),inset 0 0 0 1px rgba(255,255,255,.35)}
-.iph .fr::before{content:"";position:absolute;inset:calc(var(--w)*.012);border-radius:calc(var(--w)*.195);background:linear-gradient(160deg,#3a3936,#1b1b1a 40%,#2c2b29)}
-.iph .gl{position:absolute;inset:calc(var(--w)*.033);border-radius:calc(var(--w)*.175);background:#000;overflow:hidden}
+.iph .fr{position:absolute;inset:0;border-radius:calc(var(--w)*.205);background:linear-gradient(135deg,#d9d6d0 0%,#8d8a85 9%,#e8e5df 22%,#76736e 48%,#c9c6c0 72%,#6f6c68 90%,#bdbab4 100%);box-shadow:0 calc(var(--w)*.16) calc(var(--w)*.22) calc(var(--w)*-.07) rgba(10,8,6,.5),0 calc(var(--w)*.03) calc(var(--w)*.06) rgba(10,8,6,.22),inset 0 0 0 1px rgba(255,255,255,.35)}
+.iph .fr::before{content:"";position:absolute;inset:calc(var(--w)*.012);border-radius:calc(var(--w)*.195);background:linear-gradient(160deg,#3a3936,#1b1b1a 40%,#2c2b29);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.iph.nero .fr{background:linear-gradient(135deg,#5b5955 0%,#1d1c1b 10%,#4a4845 24%,#151514 50%,#3d3b38 74%,#121211 90%,#3a3835 100%)}
+.iph .gl{position:absolute;inset:calc(var(--w)*.033);border-radius:calc(var(--w)*.175);background:var(--top,#000);overflow:hidden}
 .iph .gl img,.iph .gl video{position:absolute;left:0;right:0;bottom:0;top:6.4%;width:100%;height:93.6%;object-fit:cover;object-position:top;display:block}
-.iph .gl video{top:0;height:100%;object-position:center}
 .iph .is{position:absolute;z-index:3;top:calc(var(--w)*.058);left:50%;transform:translateX(-50%);width:calc(var(--w)*.30);height:calc(var(--w)*.088);border-radius:999px;background:#000}
+.iph .is::after{content:"";position:absolute;right:16%;top:50%;width:calc(var(--w)*.03);height:calc(var(--w)*.03);transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#0a0d14 60%)}
 .iph .sh{position:absolute;inset:calc(var(--w)*.033);border-radius:calc(var(--w)*.175);z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 26%,rgba(255,255,255,0) 40%)}
-.iph .bt{position:absolute;background:linear-gradient(90deg,#1c1b1a,#5a5854 50%,#232220);border-radius:2px;width:calc(var(--w)*.012)}
-.iph .b1{left:calc(var(--w)*-.009);top:17%;height:5.2%}.iph .b2{left:calc(var(--w)*-.009);top:25.5%;height:9.5%}.iph .b3{left:calc(var(--w)*-.009);top:37%;height:9.5%}.iph .b4{right:calc(var(--w)*-.009);top:28%;height:14%}
-.iph .sb{position:absolute;z-index:3;top:calc(var(--w)*.062);left:calc(var(--w)*.033);right:calc(var(--w)*.033);height:calc(var(--w)*.08);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--w)*.1) 0 calc(var(--w)*.115);color:#fff;font:600 calc(var(--w)*.05)/1 -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif}
-.cap{margin-top:22px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
-.cap.v{color:var(--viola)}
-.phones{display:flex;justify-content:space-between;padding:0 40px}
-.phones > div{display:flex;flex-direction:column;align-items:center}
+.iph .bt{position:absolute;background:linear-gradient(90deg,#6d6a66,#c8c5bf 50%,#7a7772);border-radius:2px}
+.iph.nero .bt{background:linear-gradient(90deg,#1c1b1a,#5a5854 50%,#232220)}
+.iph .b1{left:calc(var(--w)*-.009);top:17%;width:calc(var(--w)*.012);height:5.2%}
+.iph .b2{left:calc(var(--w)*-.009);top:25.5%;width:calc(var(--w)*.012);height:9.5%}
+.iph .b3{left:calc(var(--w)*-.009);top:37%;width:calc(var(--w)*.012);height:9.5%}
+.iph .b4{right:calc(var(--w)*-.009);top:28%;width:calc(var(--w)*.012);height:14%}
+.iph .b5{right:calc(var(--w)*-.006);top:56%;width:calc(var(--w)*.008);height:11%;opacity:.8}
+.iph .sb{position:absolute;z-index:3;top:calc(var(--w)*.062);left:calc(var(--w)*.033);right:calc(var(--w)*.033);height:calc(var(--w)*.08);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--w)*.1) 0 calc(var(--w)*.115);color:var(--sbc,#fff);font:600 calc(var(--w)*.05)/1 -apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;letter-spacing:-.01em}
+.iph .sb svg{height:calc(var(--w)*.04);width:auto;margin-left:calc(var(--w)*.014);fill:currentColor}
+.iph .sb span:last-child{display:flex;align-items:center}
+.cap{margin-top:30px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
 /* copertina */
-.cop{display:flex;flex-direction:column;justify-content:space-between;height:100%;max-width:620px}
+.cop{display:flex;flex-direction:column;justify-content:space-between;height:100%}
 .loghi{display:flex;align-items:center;gap:22px}
-.loghi .fw{height:44px}.loghi .x{font-size:22px;color:var(--muted);font-weight:500}.loghi .cl{height:74px}
+.loghi .fw{height:44px}
+.loghi .x{font-size:22px;color:var(--muted);font-weight:500}
+.loghi .cl{height:62px}
 .cop h1{font-size:50px;margin-top:14px}
 .cop h1 .v{color:var(--viola)}
-.foto{position:absolute;top:0;right:0;bottom:0;width:470px;background:#000 center/cover}
-.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--carta),transparent 22%)}
+.cop .ey{margin-bottom:4px}
+/* tessere lavori */
+.tess{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tes{position:relative;border-radius:16px;overflow:hidden;height:212px;background:#ddd}
+.tes img{width:100%;height:100%;object-fit:cover;display:block}
+.tes span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 /* prezzi */
 .pz{border-radius:22px;padding:28px 30px;background:var(--scuro2);border:1px solid #2A2A2A}
 .pz.top{background:var(--viola);border-color:var(--viola)}
-.pz .n{font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.pz .n{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
 .pz.top .n{color:#fff}
 .pz .p{font-weight:800;font-size:40px;letter-spacing:-.02em;margin:12px 0 6px}
 .pz .p small{font-size:24px;font-weight:600;opacity:.75}
 .pz .q{font-weight:700;font-size:15px;color:var(--lime);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px}
-.pz .o{font-size:15px;line-height:1.45;margin-top:14px}
+.pz .o{font-size:12.5px;line-height:1.4;opacity:.8;margin:-2px 0 12px}
 .pz ul{list-style:none}
 .pz li{font-size:16px;line-height:1.35;padding:6px 0 6px 28px;position:relative}
 .pz li::before{content:"";position:absolute;left:2px;top:10px;width:12px;height:7px;border-left:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(-45deg)}
 .pz.top li::before{border-color:#fff}
+.chiaro-pz .pz{background:var(--bianco);border-color:var(--bordo);color:var(--ink)}
+.chiaro-pz .pz .n{color:var(--viola)}
+.chiaro-pz .pz .q{color:var(--forte);border-color:var(--bordo)}
+.chiaro-pz .pz li::before{border-color:var(--viola)}
+.chiaro-pz .pz.top{background:var(--viola);color:#fff;border-color:var(--viola)}
+.chiaro-pz .pz.top .n{color:#fff}.chiaro-pz .pz.top li::before{border-color:#fff}.chiaro-pz .pz.top .q{color:#fff;border-color:rgba(255,255,255,.2)}
+.nota{margin-top:16px;font-size:13px;color:var(--muted)}
+/* righe con icona */
 .rr{display:flex;gap:16px;margin-bottom:20px}
 .rr svg{flex:none;width:24px;height:24px;stroke:var(--viola);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .rr b{display:block;font-size:20px;font-weight:700;margin-bottom:4px}
 .rr span{font-size:17px;line-height:1.45;color:var(--forte)}
+/* cartellino QR */
 .tag{width:270px;background:#fff;border-radius:20px;padding:30px 24px 22px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.16);transform:rotate(-3deg);position:relative}
 .tag::before{content:"";position:absolute;top:16px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:1.5px solid #ccc;background:#f2f2f2}
-.tag .tl{width:150px;height:auto;margin:22px auto 10px;display:block}
+.tag .tl{width:200px;height:auto;margin:22px auto 14px;display:block}
 .tag .qr{width:168px;height:168px;margin:0 auto;display:block}
-.tag .gs{font-weight:800;font-size:17px;margin-top:12px}
+.tag .gs{font-weight:800;font-size:17px;margin-top:14px;color:#131313}
 .tag .fw{height:16px;margin-top:10px}
+/* lingue */
+.lng{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.lng span{background:var(--lime);color:#1a2004;font-weight:700;font-size:17px;padding:9px 18px;border-radius:999px}
+.lng span.v{background:var(--viola);color:#fff}
+/* sconti */
 .sc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 .sc div{background:#111;border-radius:14px;padding:12px 14px;color:#fff}
 .sc div.ul{background:var(--lime);color:#1a2004}
-.sc small{display:block;font-size:12px;font-weight:600}.sc b{display:block;font-size:24px;font-weight:800;margin:2px 0}.sc em{font-style:normal;font-size:11.5px;opacity:.8}
+.sc small{display:block;font-size:12px;font-weight:600}
+.sc b{display:block;font-size:24px;font-weight:800;margin:2px 0}
+.sc em{font-style:normal;font-size:11.5px;opacity:.8}
+/* gestionale */
 .gest{border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25);background:#111}
 .gest .bar{height:24px;background:#1c1c1c;display:flex;gap:6px;align-items:center;padding:0 10px}
 .gest .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.gest .bar i:nth-child(2){background:#febc2e}.gest .bar i:nth-child(3){background:#28c840}
 .gest img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* chiusura */
 .fine{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
 .fine img{height:96px;margin-bottom:34px}
 .fine h2{font-size:40px;margin-bottom:26px}
 .fine .ct{font-size:17px;font-weight:600}
 .fine .ct b{color:var(--viola);font-weight:700}
 .fine .ml{margin-top:20px;color:var(--muted);font-size:15px}
-.nota{margin-top:14px;font-size:13px;color:var(--muted)}
+/* navigazione */
 .nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;color:#888;font:500 12px Montserrat,sans-serif;z-index:9}
 .nav button{background:#222;color:#ddd;border:0;border-radius:8px;width:32px;height:28px;cursor:pointer;font-size:14px}
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{background:none;overflow:visible;height:auto}
-  .tela{position:static;display:block}.deck{transform:none!important;width:auto;height:auto}
+  .tela{position:static;display:block}
+  .deck{transform:none!important;width:auto;height:auto}
   .s{display:block!important;position:relative;page-break-after:always;break-after:page}
   .nav{display:none}
-  .card,.tag,.gest,.pz,.banda,.sc div{box-shadow:none!important}.tag{border:1px solid #e2e2e2}
+  /* Anteprima disegna le ombre larghe a blocchi grigi: in stampa via tutte, tranne quelle dei telefoni */
+  .card,.tag,.gest,.pz,.banda,.sc div{box-shadow:none!important}
+  .tag{border:1px solid #e2e2e2}
   .iph .fr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}
+  .scuro .iph .fr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.06)!important}
 }
 </style>
 </head>
 <body>
 <div class="tela"><div class="deck" id="deck">
 
-<!-- 1 · Copertina -->
+<!-- 1 · COPERTINA -->
 <section class="s">
-  <div class="foto" style="background-image:url(media/img/locale-0034.jpg)"></div>
   <div class="cop">
-    <div class="loghi"><img class="fw" src="assets/flowit-wordmark.png" alt="Flowit"><span class="x">×</span><img class="cl" src="media/img/logo.png" alt="Bounty Killer Pub"></div>
+    <div class="loghi"><img class="fw" src="assets/flowit-wordmark.png" alt="Flowit"><span class="x">×</span><img class="cl" src="assets/logo-cliente.png" alt="Bounty Killer Pub"></div>
     <div>
       <div class="ey">Flowit × Bounty Killer Pub</div>
       <h1>Smetti di descrivere quello che vendi.<br><span class="v">Faglielo vedere.</span></h1>
-      <p class="sub" style="margin-top:22px">Una proposta per il vostro pub, a Orta Nova.</p>
+      <p class="sub" style="margin-top:22px">Una proposta per il vostro pub.</p>
     </div>
     <div></div>
   </div>
 </section>
 
-<!-- 2 · Da dove partiamo -->
-<section class="s"><div class="ey">Da dove partiamo</div><h2>Il Bounty si vede già nei reel.<br>Ora serve un posto dove si ordina.</h2>
-<div class="g3">
-  <div class="card oc"><div class="k">Oggi</div><p>Burger, burrito e carni alla brace, sul sito, sono un nome, due righe e un prezzo.</p><hr><div class="k f">Con Flowit</div><p class="fp">Ogni piatto in un video di pochi secondi: si vede prima di ordinarlo.</p></div>
-  <div class="card oc"><div class="k">Oggi</div><p>Con la sala piena, ordini, chiamate e conti passano tutti dai camerieri.</p><hr><div class="k f">Con Flowit</div><p class="fp">Dal QR sul tavolo l’ordine arriva in cucina. Cameriere e conto si chiamano con un tocco.</p></div>
-  <div class="card oc"><div class="k">Oggi</div><p>Il Cervellone e Mangia e Vinci vivono nei reel: per esserci si scrive o si chiama.</p><hr><div class="k f">Con Flowit</div><p class="fp">Data, posti liberi e iscrizione della squadra, dal telefono.</p></div>
-</div></section>
-
-<!-- 3 · Cos'è Flowit -->
-<section class="s viola"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-26px"><div style="flex:1">
-  <div class="ey">Cos’è Flowit</div><h2 style="margin-bottom:14px">Il vostro menu in video.<br><span style="font-weight:600;opacity:.9">(E non solo.)</span></h2>
-  <p class="sub" style="margin-bottom:26px">Si apre dal telefono, senza scaricare niente. <b>Si guarda, non si legge.</b></p>
-  <div class="g3" style="gap:14px">
-    <div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">01</div><h3 style="margin-top:6px">Apre</h3><p>Dal QR sul tavolo, dal link in bio o da Google.</p></div>
-    <div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">02</div><h3 style="margin-top:6px">Scorre</h3><p>Come su TikTok: un burger, una serata, una grigliata dopo l’altra.</p></div>
-    <div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">03</div><h3 style="margin-top:6px">Ordina</h3><p>Dal tavolo, o si iscrive alla prossima serata.</p></div>
-  </div></div>
-  <div class="iph" data-v="media/v/burger" style="--w:250px"></div>
-</div></section>
-
-<!-- 4 · Perché proprio voi -->
-<section class="s"><div class="ey">Perché proprio voi</div><h2>Un pub western si guarda,<br>non si legge.</h2>
-<div class="g3">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5"/></svg></div><h3>Un burger va visto</h3><p>Il Triple Triple Triple, la T-Bone sulla brace, le ribs: in movimento fanno venire fame.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>Le serate sono già uno show</h3><p>Il Cervellone e Mangia e Vinci hanno già i loro video. Da lì ci si iscrive.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><h3>Un locale grande</h3><p>Sala, giardino, cigar lounge: ogni tavolo manda il suo ordine quando è pronto.</p></div>
-</div>
-<div class="banda"><b>Fate già video ed eventi.</b> Manca il posto dove chi vi guarda ordina e si iscrive, tutto insieme.</div></section>
-
-<!-- 5 · I vostri reel -->
-<section class="s scuro"><div class="ey">I vostri video</div><h2 style="margin-bottom:26px">I vostri reel, dentro il Flowit.</h2>
-<div class="phones" style="padding:0 110px">
-  <div><div class="iph" data-v="media/v/cervellone" style="--w:196px"></div><div class="cap">Il Cervellone</div></div>
-  <div><div class="iph" data-v="media/v/mangia-vinci" style="--w:196px"></div><div class="cap">Mangia e Vinci</div></div>
-  <div><div class="iph" data-v="media/v/carbonara-burger" style="--w:196px"></div><div class="cap">Dalla cucina al bancone</div></div>
-</div></section>
-
-<!-- 6 · Dal telefono dei clienti -->
-<section class="s scuro"><div class="ey">Dal telefono dei vostri clienti</div><h2 style="margin-bottom:26px">Ecco come sarebbe il vostro Flowit.</h2>
-<div class="phones">
-  <div><div class="iph" data-v="media/v/smash" style="--w:196px"></div><div class="cap">Il video</div></div>
-  <div><div class="iph" data-i="assets/tel/menu.jpg" style="--w:196px"></div><div class="cap">Il menu</div></div>
-  <div><div class="iph" data-i="assets/tel/ordine.jpg" style="--w:196px"></div><div class="cap">L’ordine</div></div>
-  <div><div class="iph" data-i="assets/tel/iscrizione.jpg" style="--w:196px"></div><div class="cap">La serata</div></div>
-</div></section>
-
-<!-- 7 · Dentro il Flowit -->
-<section class="s"><div class="ey">Dentro il Flowit</div><h2>C’è già tutto quello che serve.</h2>
-<div class="g4">
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5"/></svg></div><h3 style="font-size:17px">Il menu in video</h3><p style="font-size:14px">Panini, burrito, carne, antipasti e dessert, ognuno col suo feed.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 style="font-size:17px">Ordine dal tavolo</h3><p style="font-size:14px">Dal QR, con la nota per la cucina: «T-Bone media».</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3 style="font-size:17px">Cameriere e conto</h3><p style="font-size:14px">Un tocco, e in sala arriva il numero del tavolo.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3 style="font-size:17px">Le serate</h3><p style="font-size:14px">Data, posti liberi, iscrizione della squadra o dello sfidante.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3 style="font-size:17px">Tavolo per la partita</h3><p style="font-size:14px">Si prenota davanti al maxischermo, o per la festa.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></div><h3 style="font-size:17px">Finito per stasera</h3><p style="font-size:14px">Un interruttore, e il piatto non si ordina più.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3 style="font-size:17px">I vostri colori</h3><p style="font-size:14px">Legno, nero, rosso e il vostro logo: si riconosce subito.</p></div>
-  <div class="card" style="padding:20px"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 style="font-size:17px">Niente da scaricare</h3><p style="font-size:14px">Si apre nel browser del telefono, senza registrarsi.</p></div>
-</div></section>
-
-<!-- 8 · Dal tavolo alla cucina -->
-<section class="s viola"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-20px"><div style="flex:1">
-  <div class="ey">Dal tavolo alla cucina</div><h2>Guarda, sceglie, ordina.</h2>
-  <div class="g3" style="grid-template-columns:1fr;gap:12px">
-    <div class="card" style="padding:18px 22px"><h3 style="margin:0 0 4px">Ordina dal tavolo</h3><p>Sceglie, aggiunge una nota e manda: la comanda compare sullo schermo della cucina.</p></div>
-    <div class="card" style="padding:18px 22px"><h3 style="margin:0 0 4px">Vede a che punto è</h3><p>In preparazione, pronto, servito: il tavolo lo vede sul suo telefono.</p></div>
-    <div class="card" style="padding:18px 22px"><h3 style="margin:0 0 4px">Chiama senza alzare la mano</h3><p>Cameriere e conto: la richiesta arriva in sala con il numero del tavolo.</p></div>
-  </div>
-  <div class="banda" style="margin-top:16px"><b>Il servizio resta il vostro.</b> Flowit porta l’ordine fino in cucina.</div></div>
-  <div class="iph" data-i="assets/tel/cucina.jpg" style="--w:236px"></div>
-</div></section>
-
-<!-- 9 · QR -->
-<section class="s"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-20px"><div style="flex:1">
-  <div class="ey">Sala, giardino, social e Google</div><h2>Un QR su ogni tavolo,<br>un link per tutto il resto.</h2>
-  <div class="rr"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/></svg><div><b>Sui tavoli, dentro e fuori</b><span>Ogni QR sa già il numero del tavolo: si guarda il menu e si ordina.</span></div></div>
-  <div class="rr"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>In bio e su Google</b><span>Un link apre tutto il Bounty: menu, serate, prenotazioni.</span></div></div>
-  <div class="rr"><svg viewBox="0 0 24 24"><path d="M5 18.5l1.2-3.6A7 7 0 1 1 9 18z"/></svg><div><b>Su WhatsApp</b><span>A chi vi chiede del Cervellone mandate il link della serata: si iscrive da lì.</span></div></div>
-  </div>
-  <div class="tag"><img class="tl" src="media/img/logo.png" alt=""><img class="qr" src="assets/qr.png" alt="QR della demo"><div class="gs">Guarda e ordina</div><img class="fw" src="assets/flowit-wordmark.png" alt="Flowit"></div>
-</div></section>
-
-<!-- 10 · I video -->
-<section class="s"><div class="ey">I video</div><h2>Due modi per avere i video.</h2>
-<div class="g3" style="grid-template-columns:1fr 1fr">
-  <div class="card"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--viola)">Compreso</div><h3 style="margin-top:8px">Li avete già</h3><p>I reel di Mangia e Vinci, del Cervellone e delle serate: partiamo da quelli.</p></div>
-  <div class="card"><div style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--viola)">Compreso</div><h3 style="margin-top:8px">Li girate voi</h3><p>Per i piatti vi diciamo come girarli col telefono: verticali, puliti, senza scritte sopra.</p></div>
-</div>
-<div class="banda"><b>Online in 7 giorni lavorativi</b> da quando abbiamo tutto il materiale.</div>
-<p class="nota">Nella demo i video dei piatti sono clip d’esempio gratuite: nel vostro Flowit ci sono i vostri.</p></section>
-
-<!-- 11 · Il gestionale -->
-<section class="s"><div class="ey">Il gestionale</div><h2>Cosa cambia, cosa no.</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;align-items:stretch">
-  <div class="card" style="background:var(--viola);color:#fff;border-color:var(--viola)"><h3 style="margin-top:0">Cosa cambia</h3><ul style="padding-left:18px;font-size:15px;line-height:1.5"><li>Ordini dal tavolo, prenotazioni e iscrizioni alle serate arrivano nel gestionale</li><li>Piatti finiti, date delle serate, video e prezzi li cambiate dal telefono</li><li>Con il Gestionale Pro, il report del mese: cosa guardano e cosa ordinano di più</li></ul></div>
-  <div class="card"><h3 style="margin-top:0">Cosa non cambia</h3><ul style="padding-left:18px;font-size:15px;line-height:1.5;color:var(--forte)"><li>Cassa e pagamenti restano i vostri</li><li>Il telefono: chi vuole chiamare, chiama</li><li>Il lavoro in sala e in cucina</li></ul></div>
-  <div class="gest"><div class="bar"><i></i><i></i><i></i></div><img src="assets/tel/gestionale.jpg" alt=""></div>
-</div>
-<div class="banda"><b>Flowit sta davanti, il pub resta il vostro.</b> Noi portiamo il cliente fino all’ordine, voi fate quello che sapete fare.</div></section>
-
-<!-- 12 · Flowit Voce -->
-<section class="s viola"><div class="ey">Flowit Voce</div><h2>Un assistente su WhatsApp<br>che lavora per voi.</h2>
-<div class="g3" style="grid-template-columns:1fr 1fr">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 18.5l1.2-3.6A7 7 0 1 1 9 18z"/></svg></div><h3>Per voi</h3><p>Un messaggio o un vocale, «lunedì c’è il Cervellone, venti squadre», e il vostro Flowit cambia. Solo dopo il vostro sì.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.5c2.4 0 4.3 1.4 5 4"/></svg></div><h3>Per i vostri clienti</h3><p>Conferme, promemoria della serata, risposte su menu e orari. Quando serve una persona, passa a voi.</p></div>
-</div>
-<div class="banda"><b>Compreso nel Gestionale Pro.</b></div></section>
-
-<!-- 13 · Flowit Hub -->
-<section class="s scuro"><div class="ey">Flowit Hub <span class="pill l">In arrivo</span></div><h2 style="margin-bottom:16px">Il vostro brand insieme<br>a tutte le attività con Flowit.</h2>
-<p class="sub" style="font-size:16px;margin-bottom:24px">Flowit Hub sarà la pagina di flowitapp.it dove si guarderanno, per categoria, i cataloghi in video delle attività che hanno un Flowit.</p>
-<div class="g3">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>Vi scoprono</h3><p>Chi guarda le attività con Flowit può trovare anche voi.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Scelgono da voi</h3><p>Prenotano direttamente da voi. I contatti arrivano a voi.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>Solo video curati</h3><p>Entrano solo i video belli: il vostro brand in buona compagnia.</p></div>
-</div></section>
-
-<!-- 14 · Prezzi -->
-<section class="s scuro"><div class="ey">Il vostro Flowit</div><h2 style="margin-bottom:8px">60 o 120 € al mese.</h2>
-<p class="sub" style="font-size:18px;margin-bottom:22px">L’installazione è compresa in tutte e due: si fa una volta, non si paga.</p>
-<div class="g3">
-  <div class="pz top"><div class="n">Start</div><div class="p">60 € <small>/ mese</small></div><div class="q">impegno 12 mesi</div><ul><li>Installazione del Flowit compresa</li><li>Gestionale Start: ordini, prenotazioni, prezzi e video dal telefono</li><li>Assistenza entro 48 ore</li><li>Flowit Hub <span class="pill l" style="height:20px;font-size:11px;padding:0 8px;vertical-align:2px">In arrivo</span></li></ul><div class="o">Tutto insieme: <b>600 €</b> invece di 720 €: pagate 10 mesi invece di 12.</div></div>
-  <div class="pz"><div class="n">Pro</div><div class="p">120 € <small>/ mese</small></div><div class="q">impegno 12 mesi</div><ul><li>Tutto lo Start</li><li>Flowit Voce: l’assistente su WhatsApp</li><li>Report del mese</li><li>2 interventi al mese da noi</li><li>Assistenza entro 24 ore</li><li>Flowit Hub <span class="pill l" style="height:20px;font-size:11px;padding:0 8px;vertical-align:2px">In arrivo</span></li></ul><div class="o">Tutto insieme: <b>1.200 €</b> invece di 1.440 €: pagate 10 mesi invece di 12.</div></div>
-  <div class="pz"><div class="n">L’installazione</div><div class="p" style="font-size:28px">Compresa</div><div class="q">in tutte e due, una volta sola</div><ul><li>Tutto il Flowit, su misura</li><li>I vostri colori e logo</li><li>Tutte le lingue</li><li>QR stampati</li></ul><div class="o">Dal secondo anno restate dove siete o cambiate: Start o Pro, decidete voi.</div><div class="o" style="font-size:12.5px;opacity:.8">Prezzi IVA esclusa.</div></div>
-</div></section>
-
-<!-- 15 · Presentateci altre attività -->
-<section class="s viola"><div class="ey">In più, dal secondo anno</div><h2 style="margin-bottom:22px">Presentateci altre attività.<br>Il gestionale lo pagate meno.</h2>
-<div class="g3">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.5c2.4 0 4.3 1.4 5 4"/></svg></div><h3>Ci presentate un’attività</h3><p>Un ristorante, una palestra, un negozio che conoscete: chi può usare Flowit.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Parte con Flowit</h3><p>Quando firma con noi, il vostro gestionale scende del 25%.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>Alla quarta, gratis</h3><p>Ogni attività ne toglie un pezzo. Con quattro, non lo pagate.</p></div>
-</div>
-<div class="sc"><div><small>1 attività</small><b>−25%</b><em>900 € invece di 1.200 €</em></div><div><small>2 attività</small><b>−50%</b><em>600 € invece di 1.200 €</em></div><div><small>3 attività</small><b>−75%</b><em>300 € invece di 1.200 €</em></div><div class="ul"><small>4 attività</small><b>Gratis</b><em>0 € invece di 1.200 €</em></div></div></section>
-
-<!-- 16 · Fine -->
-<section class="s"><div class="fine"><img src="assets/flowit-icon.png" alt="Flowit"><h2>Smetti di descrivere quello che vendi.<br><span style="color:var(--viola)">Faglielo vedere.</span></h2>
-<div class="ct"><b>Giuseppe</b> 392 097 1039 &nbsp;&nbsp;&nbsp; <b>Francesco</b> 392 423 0208</div><div class="ml">info@flowitapp.it · @flowit_app · flowitapp.it</div></div></section>
+<section class="s"><div class="ey">Da dove partiamo</div><h2>Il Bounty si vede già nei reel.<br>Ora serve un posto dove si prenota.</h2><div class="g3"><div class="card oc"><div class="k">Oggi</div><p>Per un tavolo, una squadra al Cervellone o una festa si scrive su WhatsApp o si chiama.</p><hr><div class="k f">Con Flowit</div><p class="fp">Si sceglie la serata o il piatto, il giorno e l’ora: la prenotazione arriva a voi.</p></div><div class="card oc"><div class="k">Oggi</div><p>Burger, burrito e carne alla brace, sul sito, sono un nome, due righe e un prezzo.</p><hr><div class="k f">Con Flowit</div><p class="fp">Ogni piatto e ogni serata in un video di pochi secondi: si vede prima di venire.</p></div><div class="card oc"><div class="k">Oggi</div><p>Il Cervellone e Mangia e Vinci vivono nei reel: chi li guarda non ha un tasto per esserci.</p><hr><div class="k f">Con Flowit</div><p class="fp">Il link del Flowit va su Google e in bio: chi vi cerca vede tutto il pub e prenota.</p></div></div></section>
+<section class="s viola"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-26px"><div style="flex:1"><div class="ey">Cos’è Flowit</div><h2 style="margin-bottom:14px">Il vostro menu in video.<br><span style="font-weight:600;opacity:.9">(E non solo.)</span></h2><p class="sub" style="margin-bottom:26px">Si apre dal telefono, senza scaricare niente. <b>Si guarda, non si legge.</b></p><div class="g3" style="gap:14px"><div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">01</div><h3 style="margin-top:6px">Apre</h3><p>Dal QR sul tavolo, dal link in bio o da Google.</p></div><div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">02</div><h3 style="margin-top:6px">Scorre</h3><p>Come su TikTok: un burger, una serata, una grigliata dopo l’altra.</p></div><div class="card" style="padding:20px"><div style="font-weight:800;font-size:30px;color:var(--lime)">03</div><h3 style="margin-top:6px">Prenota</h3><p>Il tavolo, la squadra al Cervellone o la festa, con voi.</p></div></div></div><div class="iph nero" style="--w:250px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/video.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div></div></section>
+<section class="s"><div class="ey">Perché proprio voi</div><h2>Il Bounty Killer è il tipo di pub<br>a cui pensavamo quando abbiamo creato Flowit.</h2><div class="g3"><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="7 5 19 12 7 19 7 5"/></svg></div><h3>Un burger va visto</h3><p>Il Triple Triple Triple, la T-Bone sulla brace: in movimento fanno venire fame.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><h3>Cucina, birre, serate</h3><p>Tutto il pub in un solo link, ogni parte col suo feed.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Tavoli, squadre, feste</h3><p>Ogni prenotazione arriva con il giorno e l’ora già scritti.</p></div></div><div class="banda"><b>Fate già video e serate.</b> Manca il posto dove chi vi scopre vede tutto il pub e prenota, tutto insieme.</div></section>
+<section class="s scuro"><div class="ey">Dal telefono dei vostri clienti</div><h2 style="margin-bottom:26px">Ecco come sarebbe il vostro Flowit.</h2><div style="display:flex;justify-content:space-between;padding:0 40px"><div style="display:flex;flex-direction:column;align-items:center"><div class="iph nero" style="--w:196px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/video.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div><div class="cap" style="margin-top:22px">Il video</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="iph nero" style="--w:196px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/scheda.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div><div class="cap" style="margin-top:22px">I dettagli</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="iph nero" style="--w:196px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/prenotazione.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div><div class="cap" style="margin-top:22px">La prenotazione</div></div><div style="display:flex;flex-direction:column;align-items:center"><div class="iph nero" style="--w:196px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/servizi.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div><div class="cap" style="margin-top:22px">Il menu</div></div></div></section>
+<section class="s"><div class="ey">Dentro il Flowit</div><h2>C’è già tutto quello che serve.</h2><div class="g4"><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div><h3 style="font-size:17px">Il menu</h3><p style="font-size:14px">Serate, panini, carne alla brace, antipasti e dolci: ognuno col suo feed.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="12 3 14.8 9 21 9.6 16.3 13.8 17.7 20 12 16.7 6.3 20 7.7 13.8 3 9.6 9.2 9"/></svg></div><h3 style="font-size:17px">I più richiesti</h3><p style="font-size:14px">Il Bounty Burger, il Cervellone e quello che volete spingere, subito in alto.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><h3 style="font-size:17px">Dettagli</h3><p style="font-size:14px">Due righe sul piatto, con le vostre parole.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3 style="font-size:17px">Cerca e filtra</h3><p style="font-size:14px">Trova il burger o la serata in due tocchi.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></div><h3 style="font-size:17px">Salvati</h3><p style="font-size:14px">Mette da parte i piatti che gli interessano e ci torna dopo.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3 style="font-size:17px">Condividi</h3><p style="font-size:14px">Manda il Cervellone alla sua squadra con un tocco.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3 style="font-size:17px">I vostri colori</h3><p style="font-size:14px">Nero, rosso e il vostro logo: si riconosce al primo sguardo.</p></div><div class="card" style="padding:20px 20px"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 style="font-size:17px">Niente da scaricare</h3><p style="font-size:14px">Si apre nel browser del telefono, senza registrarsi.</p></div></div></section>
+<section class="s viola"><div class="ey">Dal video al contatto</div><h2>Guarda, sceglie, prenota.</h2><div class="g3"><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Prenota il tavolo</h3><p>Dalla serata o dal piatto che ha visto sceglie il giorno e l’ora: entra nella vostra agenda.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><h3>Arriva già completa</h3><p>Sapete prima chi viene, per cosa, il giorno e l’ora.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Anche col locale pieno</h3><p>Il sabato sera nessuno deve rispondere al telefono: la prenotazione arriva lo stesso.</p></div></div><div class="banda"><b>Senza intermediari.</b> Le prenotazioni arrivano a voi.</div></section>
+<section class="s"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-20px"><div style="flex:1"><div class="ey">Pub, social e Google</div><h2>Un QR sul tavolo,<br>un link per tutto il resto.</h2><div class="rr"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9.5h12V10"/></svg><div><b>Sui tavoli e al bancone</b><span>Chi aspetta il burger inquadra il QR e scopre le prossime serate.</span></div></div><div class="rr"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>In bio e su Google</b><span>Un link apre tutto il pub. Ogni piatto e ogni serata ha il suo link.</span></div></div><div class="rr"><svg viewBox="0 0 24 24"><path d="M5 18.5l1.2-3.6A7 7 0 1 1 9 18z"/></svg><div><b>Su WhatsApp</b><span>A chi vi chiede del Cervellone mandate il suo link: lo trova già pronto da prenotare.</span></div></div></div><div class="tag"><img class="tl" src="assets/logo-cliente.png" alt=""><img class="qr" src="assets/qr.png" alt="QR"><div class="gs">Guarda il menu</div><img class="fw" src="assets/flowit-wordmark.png" alt="Flowit"></div></div></section>
+<section class="s scuro"><div style="display:flex;gap:60px;align-items:center;height:100%;margin-top:-26px"><div style="flex:1"><div class="ey">Multilingua</div><h2 style="font-size:52px">Parla la lingua<br>di chi guarda.</h2><p class="sub">Si apre in italiano e con un tocco passa in inglese, francese, spagnolo o cinese: chi passa da Orta Nova e parla un’altra lingua legge tutto nella sua.</p><div class="lng"><span>Italiano</span><span>English</span><span>Français</span><span>Español</span><span>中文</span></div></div><div class="iph nero" style="--w:240px;--top:#000;--sbc:#fff"><div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><i class="bt b5"></i><div class="gl"><img src="assets/telefoni/lingue.png" alt=""></div><div class="sb"><span>9:41</span><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.4C13.4 1.7 10.8.6 8 .6S2.6 1.7.7 3.6L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.3-1.4C11.4 4.9 9.8 4.2 8 4.2s-3.4.7-4.7 1.9l1.3 1.4C5.5 6.7 6.7 6.2 8 6.2zm0 3.4c.5 0 1 .2 1.3.5L8 11.6 6.7 10.1c.3-.3.8-.5 1.3-.5z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2z" opacity=".5"/></svg></span></div><div class="is"></div><div class="sh"></div></div></div></section>
+<section class="s"><div class="ey">I video</div><h2>Due modi per avere i video.</h2><div class="g3" style="grid-template-columns:1fr 1fr"><div class="card"><div class="k" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--viola)">Compreso</div><h3 style="margin-top:8px">Li girate voi</h3><p>Vi diciamo come girarli col telefono: verticali, puliti, senza scritte sopra.</p></div><div class="card"><div class="k" style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--viola)">Compreso</div><h3 style="margin-top:8px">Li avete già</h3><p>I reel del Cervellone e di Mangia e Vinci: partiamo da quelli.</p></div></div><div class="banda"><b>Online in 7 giorni lavorativi</b> da quando abbiamo tutto il materiale.</div></section>
+<section class="s"><div class="ey">Il gestionale</div><h2>Cosa cambia, cosa no.</h2><div style="display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;align-items:stretch"><div class="card" style="background:var(--viola);color:#fff;border-color:var(--viola)"><h3 style="margin-top:0">Cosa cambia</h3><ul style="padding-left:18px;font-size:15px;line-height:1.5"><li>Tavoli, squadre e feste arrivano nel gestionale, con giorno e ora già scritti</li><li>Piatti, prezzi, serate, video e orari li cambiate dal telefono</li><li>Con il Gestionale Pro, il report del mese: quali piatti e serate guardano di più</li></ul></div><div class="card"><h3 style="margin-top:0">Cosa non cambia</h3><ul style="padding-left:18px;font-size:15px;line-height:1.5;color:var(--forte)"><li>Prezzi, cassa e pagamenti restano i vostri</li><li>Il telefono: chi vuole chiamare, chiama</li><li>Il vostro lavoro in sala e in cucina</li></ul></div><div class="gest"><div class="bar"><i></i><i></i><i></i></div><img src="assets/telefoni/gestionale-elenco.png" alt=""></div></div><div class="banda"><b>Flowit sta davanti, il pub resta il vostro.</b> Noi portiamo il cliente fino alla prenotazione, voi fate quello che sapete fare.</div></section>
+<section class="s viola"><div class="ey">Flowit Voce</div><h2>Un assistente su WhatsApp<br>che lavora per voi.</h2><div class="g3" style="grid-template-columns:1fr 1fr"><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 18.5l1.2-3.6A7 7 0 1 1 9 18z"/></svg></div><h3>Per voi</h3><p>Un messaggio o un vocale, «lunedì c’è il Cervellone», e il vostro Flowit cambia. Solo dopo il vostro sì.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.5c2.4 0 4.3 1.4 5 4"/></svg></div><h3>Per i vostri clienti</h3><p>Conferme delle prenotazioni, promemoria, risposte su menu, serate e orari. Quando serve una persona, passa a voi.</p></div></div><div class="banda"><b>Compreso nel Gestionale Pro.</b></div></section>
+<section class="s scuro"><div class="ey">Flowit Hub <span class="pill l">In arrivo</span></div><h2 style="margin-bottom:16px">Il vostro brand insieme<br>a tutte le attività con Flowit.</h2><p class="sub" style="font-size:16px;margin-bottom:24px">Flowit Hub sarà la pagina di flowitapp.it dove si guarderanno, per categoria, i cataloghi in video delle attività che hanno un Flowit.</p><div class="g3"><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>Vi scoprono</h3><p>Chi guarda le attività con Flowit può trovare anche voi.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Scelgono da voi</h3><p>Prenotano direttamente da voi. I contatti arrivano a voi.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="12 3 14.8 9 21 9.6 16.3 13.8 17.7 20 12 16.7 6.3 20 7.7 13.8 3 9.6 9.2 9"/></svg></div><h3>Solo video curati</h3><p>Entrano solo i video belli: il vostro brand in buona compagnia.</p></div></div></section>
+<section class="s scuro"><div class="ey">Il vostro Flowit</div><h2 style="margin-bottom:8px">60 o 120 € al mese.</h2><p class="sub" style="font-size:18px;margin-bottom:22px">L’installazione è compresa in tutte e due: si fa una volta, non si paga.</p><div class="g3"><div class="pz top"><div class="n">Start</div><div class="p">60 € <small>/ mese</small></div><div class="q">impegno 12 mesi</div><ul><li>Installazione del Flowit compresa</li><li>Gestionale Start: prenotazioni, prezzi e video dal telefono</li><li>Assistenza entro 48 ore</li><li>Flowit Hub <span class="pill l" style="height:20px;font-size:11px;padding:0 8px;vertical-align:2px">In arrivo</span></li></ul><div class="o" style="margin-top:14px;opacity:1;font-size:15px;line-height:1.45">Tutto insieme: <b>600 €</b> invece di 720 €: pagate 10 mesi invece di 12.</div></div><div class="pz"><div class="n">Pro</div><div class="p">120 € <small>/ mese</small></div><div class="q">impegno 12 mesi</div><ul><li>Tutto lo Start</li><li>Flowit Voce: l’assistente su WhatsApp</li><li>Report del mese</li><li>2 interventi al mese da noi</li><li>Assistenza entro 24 ore</li><li>Flowit Hub <span class="pill l" style="height:20px;font-size:11px;padding:0 8px;vertical-align:2px">In arrivo</span></li></ul><div class="o" style="margin-top:14px;opacity:1;font-size:15px;line-height:1.45">Tutto insieme: <b>1.200 €</b> invece di 1.440 €: pagate 10 mesi invece di 12.</div></div><div class="pz"><div class="n">L’installazione</div><div class="p" style="font-size:28px">Compresa</div><div class="q">in tutte e due, una volta sola</div><ul><li>Tutto il Flowit, su misura</li><li>I vostri colori e logo</li><li>Tutte le lingue</li><li>QR stampati</li></ul><div class="o" style="margin-top:14px;opacity:1;font-size:15px;line-height:1.45">Dal secondo anno restate dove siete o cambiate: Start o Pro, decidete voi.</div><div class="o" style="margin-top:14px">Prezzi IVA esclusa.</div></div></div></section>
+<section class="s viola"><div class="ey">In più, dal secondo anno</div><h2 style="margin-bottom:22px">Presentateci altre attività.<br>Il gestionale lo pagate meno.</h2><div class="g3"><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.5c2.4 0 4.3 1.4 5 4"/></svg></div><h3>Ci presentate un’attività</h3><p>Un ristorante, una palestra, un negozio che conoscete: chi può usare Flowit.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Parte con Flowit</h3><p>Quando firma con noi, il vostro gestionale scende del 25%.</p></div><div class="card"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="12 3 14.8 9 21 9.6 16.3 13.8 17.7 20 12 16.7 6.3 20 7.7 13.8 3 9.6 9.2 9"/></svg></div><h3>Alla quarta, gratis</h3><p>Ogni attività ne toglie un pezzo. Con quattro, non lo pagate.</p></div></div><div class="sc"><div><small>1 attività</small><b>−25%</b><em>900 € invece di 1.200 €</em></div><div><small>2 attività</small><b>−50%</b><em>600 € invece di 1.200 €</em></div><div><small>3 attività</small><b>−75%</b><em>300 € invece di 1.200 €</em></div><div class="ul"><small>4 attività</small><b>Gratis</b><em>0 € invece di 1.200 €</em></div></div></section>
+<section class="s"><div class="fine"><img src="assets/flowit-icon.png" alt="Flowit"><h2>Smetti di descrivere quello che vendi.<br><span style="color:var(--viola)">Faglielo vedere.</span></h2><div class="ct"><b>Giuseppe</b> 392 097 1039 &nbsp;&nbsp;&nbsp; <b>Francesco</b> 392 423 0208</div><div class="ml">info@flowitapp.it · @flowit_app · flowitapp.it</div></div></section>
 
 </div></div>
-<div class="nav"><button type="button" id="prev" aria-label="Indietro">‹</button><span id="nn"></span><button type="button" id="next" aria-label="Avanti">›</button></div>
+<div class="nav"><button onclick="vai(-1)" aria-label="Indietro">‹</button><span id="nn"></span><button onclick="vai(1)" aria-label="Avanti">›</button></div>
 <script>
-{
-const SB='<div class="sb"><span>9:41</span><span>●●●</span></div>';
-document.querySelectorAll('.iph').forEach(p=>{
-  const inner=p.dataset.v?`<video muted loop playsinline preload="none" poster="${p.dataset.v}.jpg" data-src="${p.dataset.v}.mp4"></video>`:`<img src="${p.dataset.i}" alt="">`;
-  p.innerHTML=`<div class="fr"></div><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i><div class="gl">${inner}</div>${p.dataset.v?'':SB}<div class="is"></div><div class="sh"></div>`;
-});
 const S=[...document.querySelectorAll('.s')];let i=0;
-const h0=parseInt(location.hash.slice(1));if(h0>0&&h0<=S.length)i=h0-1;
-function show(){
-  S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelectorAll('video').forEach(v=>{if(k===i){if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{});}else v.pause();});});
-  document.getElementById('nn').textContent=(i+1)+' / '+S.length;
-  try{history.replaceState(null,'','#'+(i+1));}catch(e){}
-}
-function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show();}
-function fit(){document.getElementById('deck').style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')';}
-addEventListener('resize',fit);fit();show();
-addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(h>0&&h<=S.length&&h-1!==i){i=h-1;show();}});
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1);}});
-document.getElementById('prev').addEventListener('click',()=>go(-1));
-document.getElementById('next').addEventListener('click',()=>go(1));
-document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('a,button'))return;go(e.clientX>innerWidth/2?1:-1);});
-}
+try{const h=parseInt(location.hash.slice(1));if(h>0&&h<=S.length)i=h-1}catch(e){}
+function mostra(){S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('nn').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));S[i].querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})})}
+function vai(d){i=Math.max(0,Math.min(S.length-1,i+d));mostra()}
+function scala(){const d=document.getElementById('deck');d.style.transform='scale('+Math.min(innerWidth/1280,innerHeight/720)+')'}
+addEventListener('resize',scala);scala();mostra();
+addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1));if(h>0&&h<=S.length&&h-1!==i){i=h-1;mostra()}});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();vai(1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();vai(-1)}else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('a,button,video'))return;vai(e.clientX>innerWidth/2?1:-1)});
 </script>
 </body>
 </html>

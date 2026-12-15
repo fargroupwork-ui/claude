@@ -1,0 +1,18 @@
+/* Nessun font da scaricare, ed è voluto.
+
+   Regola di casa: si usa SOLO Helvetica Neue (è già nel telefono e nel Mac), e i serif
+   editoriali sono BANDITI — Fraunces in particolare, che è l'impronta AI 2026 ed è già stato
+   bocciato due volte sui materiali Mangiardi.
+
+   Fino al 17/09 questo foglio dichiarava due caratteri da scaricare, 'Fraunces' e 'Inter', e il
+   pacchetto si portava dietro fraunces.woff2 (67 KB) e inter.woff2 (48 KB). Non li caricava
+   nessuno — misurato nel browser sul CSS CALCOLATO, non sul sorgente: su _prova-pro.html
+   (1289 nodi) e _prova-base.html (929 nodi) tutte le font-family calcolate risolvono a
+   'Helvetica Neue', document.fonts dava Fraunces e Inter «unloaded» e le richieste di rete per
+   un .woff2 erano ZERO. Erano 115 KB morti nello zip, e dentro c'era il font bandito: bastava
+   che qualcuno aprisse questo file, vedesse Fraunces dichiarato e lo credesse disponibile per
+   un titolo.
+
+   Il foglio resta (le vetrine, index.html e gestionale.html lo linkano: toglierlo darebbe un
+   404 inutile), ma non dichiara più niente. Se un font serve davvero, si dichiara qui — e
+   _fai-pacchetto-estetica.py rifiuta di costruire il pacchetto se è uno di quelli banditi. */
